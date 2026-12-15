@@ -1,0 +1,32 @@
+---
+import { SITE, PRECIOS, mxn } from '../config/site.config';
+interface Props { show: 'medida' | 'renta' | 'ambos'; title?: string; eyebrow?: string; note?: string }
+const { show, title = 'Precios', eyebrow = 'Inversión', note } = Astro.props;
+const medida = show !== 'renta' ? PRECIOS.medida : [];
+const renta = show !== 'medida' ? PRECIOS.rentaChaque : [];
+const offers = [
+  ...medida.map((p) => ({ '@type': 'Offer', name: p.name, priceSpecification: { '@type': 'PriceSpecification', minPrice: p.min, maxPrice: p.max, priceCurrency: 'MXN' } })),
+  ...renta.map((p) => ({ '@type': 'Offer', name: p.name, description: p.detail, price: p.price, priceCurrency: 'MXN' })),
+];
+const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name: `${title} · ${SITE.name}`, seller: { '@id': `${SITE.url}#organization` }, itemListElement: offers };
+---
+<section class="cc-prices">
+  <div class="cc-prices-inner">
+    <div class="section-eyebrow">{eyebrow}</div>
+    <h2>{title}</h2>
+    {medida.length > 0 && (
+      <div class="cc-price-group">
+        <h3>Confección a la medida</h3>
+        <ul>{medida.map((p) => <li><span>{p.name}</span><strong>{mxn(p.min)} a {mxn(p.max)}</strong></li>)}</ul>
+      </div>
+    )}
+    {renta.length > 0 && (
+      <div class="cc-price-group">
+        <h3>Renta de chaqué</h3>
+        <ul>{renta.map((p) => <li><span>{p.name}<small>{p.detail}</small></span><strong>{mxn(p.price)}</strong></li>)}</ul>
+      </div>
+    )}
+    <p class="cc-price-note">{note ?? 'El precio final depende del tejido y los acabados que elijas. En tu cita te damos una cotización exacta.'}</p>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

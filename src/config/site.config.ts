@@ -144,6 +144,7 @@ export type Branch = (typeof SITE.branches)[number];
 /** Servicios del formulario de cita y en qué sucursales se ofrecen */
 export const CITA_SERVICES: { label: string; branches: string[] }[] = [
   { label: 'Traje a la medida', branches: ['rio-sena', 'lilas', 'prado-sur'] },
+  { label: 'Smoking / tuxedo a la medida', branches: ['rio-sena', 'lilas', 'prado-sur'] },
   { label: 'Camisa a la medida', branches: ['rio-sena', 'lilas', 'prado-sur'] },
   { label: 'Renta de chaqué', branches: ['rio-sena', 'lilas'] },
   { label: 'Telas importadas por metro', branches: ['prado-sur'] },
@@ -152,6 +153,20 @@ export const CITA_SERVICES: { label: string; branches: string[] }[] = [
   { label: 'Mercería de sastrería', branches: ['centro-historico'] },
   { label: 'Otro', branches: ['centro-historico', 'rio-sena', 'lilas', 'prado-sur'] },
 ];
+
+/** Precios confirmados por el cliente (MXN, dic 2026). Única fuente para páginas, FAQs, schema y llms.txt */
+export const PRECIOS = {
+  medida: [
+    { name: 'Traje a la medida de 2 piezas', min: 16000, max: 26500 },
+    { name: 'Smoking, tuxedo o traje de 3 piezas a la medida', min: 19500, max: 28500 },
+  ],
+  rentaChaque: [
+    { name: 'Renta básica de chaqué', detail: 'Saco, pantalón y chaleco en azul marino', price: 6000 },
+    { name: 'Renta de chaqué a la medida', detail: 'Saco en marino oscuro', price: 10000 },
+    { name: 'Renta solo saco', detail: 'Saco de chaqué', price: 3500 },
+  ],
+};
+export const mxn = (n: number) => `$${n.toLocaleString('es-MX')} MXN`;
 
 /** Nombres de las sucursales que ofrecen un servicio, en texto ("Río Sena, Lilas y Prado Sur") */
 export function branchesFor(label: string): string {

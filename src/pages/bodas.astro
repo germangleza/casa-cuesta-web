@@ -4,20 +4,31 @@ import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
 import Faq from '../components/Faq.astro';
 import CitaBand from '../components/CitaBand.astro';
 import Related from '../components/Related.astro';
-import { SITE, branchesFor } from '../config/site.config';
+import PriceList from '../components/PriceList.astro';
+import { SITE, branchesFor, PRECIOS, mxn } from '../config/site.config';
+const [rb, rm, rs] = PRECIOS.rentaChaque;
+const [t2, t3] = PRECIOS.medida;
 
 const faqs = [
   {
     question: '¿Rentan chaqué para bodas?',
-    answer: `Sí. Rentamos chaqué en nuestras sucursales ${branchesFor('Renta de chaqué')}, ajustado a las proporciones de cada cliente. Si prefieres una pieza propia, también confeccionamos trajes y prendas de etiqueta a la medida.`,
+    answer: `Sí. Rentamos chaqué en nuestras sucursales ${branchesFor('Renta de chaqué')}, ajustado a las proporciones de cada cliente. La renta es exclusiva para chaqué; si prefieres una pieza propia, confeccionamos trajes y smokings a la medida.`,
   },
   {
-    question: '¿Cuál es la diferencia entre frac y chaqué?',
-    answer: 'Por tradición, el chaqué es la prenda de etiqueta para ceremonias de día y el frac para ceremonias de noche. En tu cita te orientamos según el horario, el código de vestimenta y el estilo de la boda.',
+    question: '¿Cuánto cuesta rentar un chaqué?',
+    answer: `La renta básica (saco, pantalón y chaleco en azul marino) cuesta ${mxn(rb.price)}. La renta a la medida, con saco en marino oscuro, cuesta ${mxn(rm.price)}. Si solo necesitas el saco, la renta es de ${mxn(rs.price)}.`,
+  },
+  {
+    question: '¿Cuánto cuesta un traje o smoking de novio a la medida?',
+    answer: `Un traje a la medida de 2 piezas va de ${mxn(t2.min)} a ${mxn(t2.max)}. Un smoking, tuxedo o traje de 3 piezas a la medida va de ${mxn(t3.min)} a ${mxn(t3.max)}. El precio depende del tejido y los acabados.`,
+  },
+  {
+    question: '¿Chaqué o smoking para mi boda?',
+    answer: 'Por tradición, el chaqué es la prenda de etiqueta para ceremonias de día y el smoking para eventos de noche. El chaqué lo puedes rentar; el smoking lo confeccionamos a la medida. En tu cita te orientamos según el horario, el código de vestimenta y el estilo de la boda.',
   },
   {
     question: '¿Hacen trajes para el novio, los padrinos y la familia?',
-    answer: 'Sí. Podemos vestir al novio y a su cortejo con chaqué en renta o con trajes confeccionados a la medida.',
+    answer: 'Sí. Podemos vestir al novio y a su cortejo con chaqué en renta o con trajes y smokings confeccionados a la medida.',
   },
   {
     question: '¿Con cuánto tiempo de anticipación debo venir?',
@@ -32,14 +43,14 @@ const faqs = [
 <BaseLayout
   variant="page"
   title="Trajes para boda en CDMX: renta de chaqué y traje a la medida"
-  description="Renta de chaqué y trajes de novio a la medida en Ciudad de México. Sastrería de ceremonia para el novio y el cortejo en Río Sena, Lilas y Prado Sur."
+  description="Renta de chaqué desde $3,500 y trajes o smokings de novio a la medida en CDMX. Sastrería de ceremonia para el novio y el cortejo desde 1923."
 >
   <BreadcrumbSchema items={[{ name: 'Bodas', url: '/bodas' }]} />
   <section class="page-hero" style="background-image:url('/images/bodas/boda1.webp')">
     <div class="page-hero-copy">
       <div class="eyebrow">Casa Cuesta · Bodas · Desde {SITE.foundingDate}</div>
       <h1>Trajes de novio a la medida y renta de chaqué</h1>
-      <p>Sastrería de ceremonia para acompañar uno de los días más importantes: renta de chaqué y confección a la medida.</p>
+      <p>Sastrería de ceremonia para acompañar uno de los días más importantes: renta de chaqué y trajes o smokings confeccionados a la medida.</p>
     </div>
   </section>
 
@@ -50,7 +61,7 @@ const faqs = [
         <div class="section-eyebrow">Para un día inolvidable</div>
         <h2>Un traje a la altura de la ocasión.</h2>
         <p>Para una ocasión que merece atención especial, ofrecemos una experiencia de sastrería cercana, cuidada y completamente personalizada.</p>
-        <p>Seleccionamos tejidos y acabados con el cliente para confeccionar trajes, fracs y chaqués a la medida, buscando una pieza elegante, cómoda y coherente con la ocasión.</p>
+        <p>Seleccionamos tejidos y acabados con el cliente para confeccionar trajes y smokings a la medida, buscando una pieza elegante, cómoda y coherente con la ocasión.</p>
         <a class="btn btn-dark" href="#cita">Agendar cita para boda</a>
       </div>
     </div>
@@ -67,12 +78,13 @@ const faqs = [
     <div class="split-copy dark">
       <div class="section-eyebrow">Etiqueta</div>
       <h2>Renta y confección a medida.</h2>
-      <p>Rentamos chaqué en nuestras sucursales Río Sena y Lilas, y confeccionamos a la medida para quienes buscan una pieza propia para la ceremonia.</p>
+      <p>Rentamos chaqué en nuestras sucursales Río Sena y Lilas: completo, a la medida o solo el saco. Para quien busca una pieza propia, los trajes y smokings se confeccionan únicamente a la medida.</p>
       <p>Cada prenda de etiqueta se ajusta cuidadosamente a las proporciones del cliente para lograr comodidad, frescura y elegancia.</p>
     </div>
   </section>
 
+  <PriceList show="ambos" title="Renta de chaqué y trajes a la medida" note="La renta es exclusiva para chaqué, en Río Sena y Lilas. Trajes y smokings se confeccionan únicamente a la medida; el precio final depende del tejido y los acabados." />
   <Faq faqs={faqs} />
-  <CitaBand service="Renta de chaqué" title="Agenda tu cita para boda." text="Elige renta de chaqué o traje a la medida y la sucursal que prefieras. Te confirmamos fecha y hora por WhatsApp." />
+  <CitaBand service="Renta de chaqué" title="Agenda tu cita para boda." text="Elige renta de chaqué, traje o smoking a la medida y la sucursal que prefieras. Te confirmamos fecha y hora por WhatsApp." />
   <Related exclude="/bodas" />
 </BaseLayout>

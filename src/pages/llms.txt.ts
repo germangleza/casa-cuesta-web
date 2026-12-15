@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SITE } from '../config/site.config';
+import { SITE , PRECIOS, mxn } from '../config/site.config';
 
 /**
  * llms.txt — estándar emergente para GEO.
@@ -24,10 +24,15 @@ export const GET: APIRoute = async () => {
 ## Servicios
 - [Sastrería a la medida](${SITE.url}/sastreria-a-medida): trajes a la medida con casimires europeos y nacionales; tejido, corte, pruebas y acabados personalizados.
 - [Camisería](${SITE.url}/camiseria): camisas a la medida con molde propio; algodones, linos y mezclas.
-- [Bodas](${SITE.url}/bodas): renta de chaqué (Río Sena y Lilas) y trajes de novio a la medida.
+- [Bodas](${SITE.url}/bodas): renta de chaqué (Río Sena y Lilas) y trajes o smokings de novio a la medida.
 - [Telas y marcas](${SITE.url}/marcas): telas importadas por metro en Prado Sur; telas nacionales por metro y mercería en Centro Histórico. Casas: Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield Fine Worsteds, Taylor and Stewart, Solbiati, Söktaş, Alumo, Barrington, Mileta.
 - [Zapatos](${SITE.url}/zapatos): Crownhill, hechos en España con construcción Goodyear Welted. Disponibles solo en la sucursal Prado Sur.
 - Muestrario digital de tejidos: ${SITE.muestrarioUrl}
+
+## Precios (MXN)
+${PRECIOS.medida.map((p) => `- ${p.name}: ${mxn(p.min)} a ${mxn(p.max)}`).join('\n')}
+${PRECIOS.rentaChaque.map((p) => `- ${p.name} (${p.detail}): ${mxn(p.price)}`).join('\n')}
+- Trajes y smokings se confeccionan únicamente a la medida. La renta es exclusiva para chaqué.
 
 ## Sucursales (Ciudad de México)
 ${SITE.branches.map((b) => `- [Casa Cuesta ${b.name}](${SITE.url}/sucursales/${b.slug}): ${b.tagline}. ${b.street}, ${b.locality}, ${b.zip}. Tel. ${b.phone}. ${b.hoursText}.`).join('\n')}

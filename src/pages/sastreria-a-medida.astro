@@ -3,10 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
 import Faq from '../components/Faq.astro';
 import CitaBand from '../components/CitaBand.astro';
+import PriceList from '../components/PriceList.astro';
 import Related from '../components/Related.astro';
-import { SITE, branchesFor } from '../config/site.config';
+import { SITE, branchesFor, PRECIOS, mxn } from '../config/site.config';
 
+const [t2, t3] = PRECIOS.medida;
 const faqs = [
+  {
+    question: '¿Cuánto cuesta un traje a la medida en Casa Cuesta?',
+    answer: `Un traje a la medida de 2 piezas va de ${mxn(t2.min)} a ${mxn(t2.max)}. Un smoking, tuxedo o traje de 3 piezas a la medida va de ${mxn(t3.min)} a ${mxn(t3.max)}. El precio depende sobre todo del tejido que elijas.`,
+  },
   {
     question: '¿Cómo es el proceso de un traje a la medida en Casa Cuesta?',
     answer: 'Empieza con la elección del tejido y una conversación sobre el uso y el estilo de la prenda. Después tomamos medidas, definimos corte y detalles, y hacemos las pruebas necesarias hasta lograr una caída precisa antes de los acabados finales.',
@@ -72,6 +78,7 @@ const faqs = [
     </div>
   </section>
 
+  <PriceList show="medida" title="Precios de sastrería a la medida" note="Trajes y smokings se confeccionan únicamente a la medida. El precio final depende del tejido y los acabados; en tu cita te damos una cotización exacta." />
   <Faq faqs={faqs} />
   <CitaBand service="Traje a la medida" title="Agenda tu cita de sastrería." />
   <Related exclude="/sastreria-a-medida" />
