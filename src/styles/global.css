@@ -88,3 +88,17 @@ img { max-width: 100%; height: auto; }
 .home-modern .cc-whatsapp { background: #0b0d2e; }
 .branch-services { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-wrap: wrap; gap: 8px; }
 .branch-services li { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid #b9b1a7; padding: 8px 12px; color: #3f3b36; }
+
+/* Botón del formulario de cita siempre visible sobre fondo claro */
+.cita-form:not(.cita-form-dark) button { background: #111 !important; color: #fff !important; border: 1px solid #111 !important; min-height: 50px; }
+.cita-form:not(.cita-form-dark) button:hover { background: transparent !important; color: #111 !important; }
+
+/* Contorno en botones de secciones de la portada: oscuro sobre claro, blanco sobre oscuro */
+.home-modern .cc-intro .cc-btn { border: 1px solid #111 !important; color: #111 !important; }
+.home-modern .cc-intro .cc-btn:hover { background: #111 !important; color: #fff !important; }
+.home-modern .cc-fabrics .cc-btn,
+.home-modern .cc-text-section .cc-btn,
+.home-modern .cc-fabric-feature .cc-btn { border: 1px solid rgba(255,255,255,.85) !important; color: #fff !important; }
+.home-modern .cc-fabrics .cc-btn:hover,
+.home-modern .cc-text-section .cc-btn:hover,
+.home-modern .cc-fabric-feature .cc-btn:hover { background: #fff !important; color: #111 !important; }

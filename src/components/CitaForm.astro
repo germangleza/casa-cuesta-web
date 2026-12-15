@@ -8,6 +8,8 @@ import { SITE, CITA_SERVICES } from '../config/site.config';
 interface Props { branch?: string; service?: string; dark?: boolean; }
 const { branch, service = 'Traje a la medida', dark = false } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 7);
+/** Nombre de la sucursal en el formulario (Lilas se muestra como "Lilas, Bosques") */
+const label = (b: (typeof SITE.branches)[number]) => (b.slug === 'lilas' ? 'Lilas, Bosques' : b.name);
 const svc = CITA_SERVICES.find((s) => s.label === service) ?? CITA_SERVICES[0];
 const selectedBranch = SITE.branches.find((b) => b.name === branch && svc.branches.includes(b.slug))
   ?? SITE.branches.find((b) => svc.branches.includes(b.slug));
@@ -20,9 +22,9 @@ const selectedBranch = SITE.branches.find((b) => b.name === branch && svc.branch
     {CITA_SERVICES.map((s) => <option selected={s.label === svc.label} data-branches={s.branches.join(',')}>{s.label}</option>)}
   </select>
   <label for={`sucursal-${uid}`}>Sucursal</label>
-  <select id={`sucursal-${uid}`} name="sucursal" class="cita-sucursal">
-    {SITE.branches.map((b) => (
-      <option value={b.name} data-slug={b.slug} selected={b.slug === selectedBranch?.slug} disabled={!svc.branches.includes(b.slug)}>{b.name}</option>
+  <select id={`sucursal-${uid}`} name="sucursal" class="cita-sucursal" data-branches={JSON.stringify(SITE.branches.map((b) => ({ slug: b.slug, label: label(b) })))}>
+    {SITE.branches.filter((b) => svc.branches.includes(b.slug)).map((b) => (
+      <option value={label(b)} data-slug={b.slug} selected={b.slug === selectedBranch?.slug}>{label(b)}</option>
     ))}
   </select>
   <label for={`fecha-${uid}`}>Fecha preferida</label>
@@ -34,15 +36,16 @@ const selectedBranch = SITE.branches.find((b) => b.name === branch && svc.branch
   document.querySelectorAll<HTMLFormElement>('form.cita-form').forEach((form) => {
     const svc = form.querySelector<HTMLSelectElement>('.cita-servicio')!;
     const suc = form.querySelector<HTMLSelectElement>('.cita-sucursal')!;
+    const all: { slug: string; label: string }[] = JSON.parse(suc.dataset.branches || '[]');
     const sync = () => {
       const allowed = (svc.selectedOptions[0]?.dataset.branches ?? '').split(',');
-      let firstOk: HTMLOptionElement | null = null;
-      [...suc.options].forEach((o) => {
-        const ok = allowed.includes(o.dataset.slug ?? '');
-        o.disabled = !ok;
-        if (ok && !firstOk) firstOk = o;
+      const current = suc.selectedOptions[0]?.dataset.slug;
+      suc.innerHTML = '';
+      all.filter((b) => allowed.includes(b.slug)).forEach((b) => {
+        const o = new Option(b.label, b.label, false, b.slug === current);
+        o.dataset.slug = b.slug;
+        suc.add(o);
       });
-      if (suc.selectedOptions[0]?.disabled && firstOk) (firstOk as HTMLOptionElement).selected = true;
     };
     svc.addEventListener('change', sync);
     sync();
