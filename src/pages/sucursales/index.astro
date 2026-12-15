@@ -9,7 +9,7 @@ const q = (b: (typeof SITE.branches)[number]) => encodeURIComponent(`Casa Cuesta
 <BaseLayout
   variant="page"
   title="Sucursales en CDMX: Centro, Río Sena, Lilas y Prado Sur"
-  description="Cuatro sucursales de Casa Cuesta en Ciudad de México: Centro Histórico, Río Sena, Lilas y Prado Sur. Direcciones, horarios, teléfonos y cómo llegar."
+  description="Sucursales de Casa Cuesta en CDMX: trajes y camisas a la medida, renta de chaqué, telas por metro, mercería y zapatos. Direcciones, horarios y teléfonos."
 >
   <BreadcrumbSchema items={[{ name: 'Sucursales', url: '/sucursales' }]} />
   {SITE.branches.map((b) => <LocalBusinessSchema branch={b} />)}
@@ -25,7 +25,7 @@ const q = (b: (typeof SITE.branches)[number]) => encodeURIComponent(`Casa Cuesta
     <div class="locations-head">
       <div class="section-eyebrow">Ciudad de México</div>
       <h2>Nuestras sucursales.</h2>
-      <p>Visítanos en la ubicación que te resulte más conveniente. Nuestro equipo puede orientarte en tejidos, sastrería, camisería y producto terminado.</p>
+      <p>Cada sucursal tiene su especialidad: trajes y camisas a la medida en Río Sena, Lilas y Prado Sur; renta de chaqué en Río Sena y Lilas; telas importadas y zapatos Crownhill en Prado Sur; telas nacionales y mercería en el Centro Histórico.</p>
     </div>
     <div class="location-grid-modern">
       {SITE.branches.map((b, i) => (
@@ -37,7 +37,7 @@ const q = (b: (typeof SITE.branches)[number]) => encodeURIComponent(`Casa Cuesta
           <div class="location-card-body">
             <div class="location-card-topline"><span>Casa Cuesta</span><span>Desde {SITE.foundingDate}</span></div>
             <h3><a href={`/sucursales/${b.slug}`}>{b.name}</a></h3>
-            <p class="location-address">{b.street}, {b.locality}, {b.zip} Ciudad de México</p>
+            <p class="location-address"><strong>{b.tagline}.</strong><br />{b.street}, {b.locality}, {b.zip} Ciudad de México</p>
             <div class="location-meta">
               <div><span class="location-meta-label">Horario</span><strong>{b.hoursText}</strong></div>
               <div><span class="location-meta-label">Teléfono</span><strong><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></strong></div>

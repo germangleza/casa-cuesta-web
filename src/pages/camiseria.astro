@@ -4,7 +4,7 @@ import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
 import Faq from '../components/Faq.astro';
 import CitaBand from '../components/CitaBand.astro';
 import Related from '../components/Related.astro';
-import { SITE } from '../config/site.config';
+import { SITE, branchesFor } from '../config/site.config';
 
 const faqs = [
   {
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: '¿Dónde puedo mandar a hacer camisas a la medida en CDMX?',
-    answer: `En cualquiera de las cuatro sucursales de Casa Cuesta: ${SITE.branches.map((b) => b.name).join(', ')}. Te recomendamos agendar una cita para la toma de medidas.`,
+    answer: `En las sucursales ${branchesFor('Camisa a la medida')} de Casa Cuesta. Te recomendamos agendar una cita para la toma de medidas.`,
   },
 ];
 ---

@@ -8,10 +8,15 @@
 - **Razón social:** [confirmar]
 - **Vertical:** retail (sastrería y telas)
 - **Qué vende / qué hace (una frase):** Sastrería a la medida y casa de telas finas en Ciudad de México desde 1923.
+- **Servicios por sucursal (confirmado por el cliente):**
+  - Centro Histórico: telas nacionales por metro y mercería de sastrería (botones, hilos, entretelas).
+  - Prado Sur: trajes y camisas a la medida, telas importadas por metro, zapatos Crownhill.
+  - Río Sena: trajes y camisas a la medida, renta de chaqué.
+  - Lilas (Plaza Lilas): trajes y camisas a la medida, renta de chaqué.
 - **Servicios o productos principales:**
   1. Sastrería a la medida (trajes)
   2. Camisería a la medida
-  3. Bodas: renta de frac y chaqué y confección a la medida
+  3. Bodas: renta de chaqué y confección a la medida
   4. Telas y casimires de casas europeas (Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield, Taylor and Stewart, Solbiati, Söktaş, Alumo, Barrington, Mileta)
   5. Zapatos Crownhill (España, Goodyear Welted) — solo en sucursal Prado Sur
 - **Zona de operación:** Ciudad de México (4 sucursales)
@@ -77,6 +82,5 @@
 ### Pendientes de confirmar con el cliente
 
 - Si la casa matriz sigue en Isabel la Católica 37 (directorios) o solo en 5 de Mayo 29.
-- Si todas las sucursales ofrecen renta de etiqueta (zapatos: confirmado solo Prado Sur).
-- Si venden tela por metro sin confección.
+- Si también rentan o confeccionan frac (el sitio anterior lo mencionaba; el cliente solo confirmó renta de chaqué).
 - Tiempos aproximados de un traje y número de pruebas (para enriquecer FAQs).

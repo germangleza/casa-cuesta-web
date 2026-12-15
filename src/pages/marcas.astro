@@ -4,7 +4,7 @@ import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
 import Faq from '../components/Faq.astro';
 import CitaBand from '../components/CitaBand.astro';
 import Related from '../components/Related.astro';
-import { SITE } from '../config/site.config';
+import { SITE, branchesFor } from '../config/site.config';
 
 const brands = [
   { n: 1, name: 'Alumo', note: 'Algodones suizos para camisería' },
@@ -24,11 +24,11 @@ const brands = [
 const faqs = [
   {
     question: '¿Dónde comprar casimir Loro Piana, Dormeuil o Scabal en Ciudad de México?',
-    answer: `En Casa Cuesta. Manejamos casimires de Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti y otras casas europeas en nuestras cuatro sucursales de CDMX: ${SITE.branches.map((b) => b.name).join(', ')}.`,
+    answer: 'En Casa Cuesta Prado Sur vendemos telas importadas por metro de Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti y otras casas europeas. Si quieres el traje hecho, lo confeccionamos a la medida en Prado Sur, Río Sena y Lilas.',
   },
   {
     question: '¿Puedo comprar la tela sin mandar a hacer el traje con ustedes?',
-    answer: 'Pregúntanos en sucursal o por WhatsApp: te orientamos según el tejido que buscas y su disponibilidad.',
+    answer: 'Sí. Las telas importadas se venden por metro en la sucursal Prado Sur, y las telas nacionales por metro en el Centro Histórico, donde también encontrarás mercería de sastrería: botones, hilos, entretelas y más.',
   },
   {
     question: '¿Cómo sé qué telas están disponibles?',
@@ -39,7 +39,7 @@ const faqs = [
 <BaseLayout
   variant="page"
   title="Casimires europeos en CDMX: Loro Piana, Dormeuil, Scabal"
-  description="Casimires y telas de Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti y más casas europeas en Ciudad de México. Casa Cuesta desde 1923."
+  description="Telas importadas por metro de Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti y más casas europeas en Casa Cuesta Prado Sur, CDMX. Desde 1923."
 >
   <BreadcrumbSchema items={[{ name: 'Marcas', url: '/marcas' }]} />
   <section class="page-hero" style="background-image:url('/images/bg2.webp')">
@@ -66,7 +66,17 @@ const faqs = [
     </div>
   </section>
 
+  <section class="split-section">
+    <div class="split-copy dark">
+      <div class="section-eyebrow">Telas por metro</div>
+      <h2>Importadas y nacionales.</h2>
+      <p>Las telas importadas de estas casas se venden por metro en nuestra sucursal <a href="/sucursales/prado-sur" style="text-decoration:underline">Prado Sur</a>.</p>
+      <p>En el <a href="/sucursales/centro-historico" style="text-decoration:underline">Centro Histórico</a> encuentras telas nacionales por metro y mercería de sastrería: botones, hilos, entretelas y más.</p>
+    </div>
+    <div class="split-image" style="background-image:url('/images/telas/marca2.webp')" role="img" aria-label="Rollos de casimir importado"></div>
+  </section>
+
   <Faq faqs={faqs} />
-  <CitaBand service="Telas y casimires" title="Ven a conocer nuestras telas." />
+  <CitaBand service="Telas importadas por metro" branch="Prado Sur" title="Ven a conocer nuestras telas." text="Elige si buscas telas importadas, nacionales o mercería, y te indicamos la sucursal. Te confirmamos por WhatsApp." />
   <Related exclude="/marcas" />
 </BaseLayout>

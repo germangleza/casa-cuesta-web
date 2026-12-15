@@ -57,8 +57,11 @@ export const SITE = {
       hoursText: 'Lunes a viernes 10:00–19:00 · Sábado 10:00–15:00',
       openingHours: ['Mo-Fr 10:00-19:00', 'Sa 10:00-15:00'],
       geo: { lat: 19.434188, lng: -99.137687 },
+      schemaType: 'Store',
+      tagline: 'Telas nacionales por metro y mercería de sastrería',
+      services: ['Telas nacionales por metro', 'Mercería de sastrería: botones, hilos, entretelas y más'],
       intro:
-        'Nuestra casa en el corazón del Centro Histórico, sobre Av. 5 de Mayo, a unas cuadras del Zócalo. Aquí encuentras la selección de telas más amplia de Casa Cuesta y asesoría para sastrería y camisería a la medida.',
+        'Nuestra casa en el corazón del Centro Histórico, sobre Av. 5 de Mayo, a unas cuadras del Zócalo. Aquí encuentras telas nacionales por metro y todos los artículos de mercería para sastrería: botones, hilos, entretelas y más.',
     },
     {
       slug: 'rio-sena',
@@ -70,8 +73,11 @@ export const SITE = {
       hoursText: 'Lunes a viernes 10:00–18:30 · Sábado 10:00–13:30',
       openingHours: ['Mo-Fr 10:00-18:30', 'Sa 10:00-13:30'],
       geo: { lat: 19.429437, lng: -99.165813 },
+      schemaType: 'ClothingStore',
+      tagline: 'Trajes y camisas a la medida, renta de chaqué',
+      services: ['Trajes a la medida', 'Camisas a la medida', 'Renta de chaqué'],
       intro:
-        'En la colonia Cuauhtémoc, a pasos de Paseo de la Reforma. Una sucursal cómoda para quienes trabajan en la zona de Reforma y buscan sastrería a la medida cerca de la oficina.',
+        'En la colonia Cuauhtémoc, a pasos de Paseo de la Reforma. Aquí hacemos trajes y camisas a la medida y rentamos chaqué para bodas y ceremonias.',
     },
     {
       slug: 'lilas',
@@ -83,8 +89,11 @@ export const SITE = {
       hoursText: 'Lunes a viernes 10:00–19:00 · Sábado 10:00–14:00',
       openingHours: ['Mo-Fr 10:00-19:00', 'Sa 10:00-14:00'],
       geo: { lat: 19.387563, lng: -99.247563 },
+      schemaType: 'ClothingStore',
+      tagline: 'Trajes y camisas a la medida, renta de chaqué',
+      services: ['Trajes a la medida', 'Camisas a la medida', 'Renta de chaqué'],
       intro:
-        'Dentro de Plaza Lilas, en Lomas de Bezares. La opción más cercana para quienes viven o trabajan al poniente de la ciudad.',
+        'Dentro de Plaza Lilas, en Lomas de Bezares, al poniente de la ciudad. Aquí hacemos trajes y camisas a la medida y rentamos chaqué para bodas y ceremonias.',
     },
     {
       slug: 'prado-sur',
@@ -96,9 +105,11 @@ export const SITE = {
       hoursText: 'Lunes a viernes 10:00–19:00 · Sábado 10:00–15:00',
       openingHours: ['Mo-Fr 10:00-19:00', 'Sa 10:00-15:00'],
       geo: { lat: 19.426313, lng: -99.204937 },
-      zapatos: true,
+      schemaType: 'ClothingStore',
+      tagline: 'Trajes y camisas a la medida, telas importadas y zapatos Crownhill',
+      services: ['Trajes a la medida', 'Camisas a la medida', 'Telas importadas por metro', 'Zapatos Crownhill'],
       intro:
-        'En Lomas de Chapultepec, en la zona de Virreyes. Un espacio tranquilo para elegir tu tejido y hacer tus pruebas de sastrería con calma. Es la única sucursal donde encuentras los zapatos Crownhill.',
+        'En Lomas de Chapultepec, en la zona de Virreyes. Aquí hacemos trajes y camisas a la medida, vendemos telas importadas por metro de las grandes casas europeas y es la única sucursal con zapatos Crownhill.',
     },
   ],
 
@@ -129,6 +140,25 @@ export const SITE = {
 
 export type SiteConfig = typeof SITE;
 export type Branch = (typeof SITE.branches)[number];
+
+/** Servicios del formulario de cita y en qué sucursales se ofrecen */
+export const CITA_SERVICES: { label: string; branches: string[] }[] = [
+  { label: 'Traje a la medida', branches: ['rio-sena', 'lilas', 'prado-sur'] },
+  { label: 'Camisa a la medida', branches: ['rio-sena', 'lilas', 'prado-sur'] },
+  { label: 'Renta de chaqué', branches: ['rio-sena', 'lilas'] },
+  { label: 'Telas importadas por metro', branches: ['prado-sur'] },
+  { label: 'Zapatos Crownhill', branches: ['prado-sur'] },
+  { label: 'Telas nacionales por metro', branches: ['centro-historico'] },
+  { label: 'Mercería de sastrería', branches: ['centro-historico'] },
+  { label: 'Otro', branches: ['centro-historico', 'rio-sena', 'lilas', 'prado-sur'] },
+];
+
+/** Nombres de las sucursales que ofrecen un servicio, en texto ("Río Sena, Lilas y Prado Sur") */
+export function branchesFor(label: string): string {
+  const slugs = CITA_SERVICES.find((s) => s.label === label)?.branches ?? [];
+  const names = SITE.branches.filter((b) => slugs.includes(b.slug)).map((b) => b.name);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} y ${names.at(-1)}` : names[0] ?? '';
+}
 
 /** Link de WhatsApp con mensaje opcional */
 export function whatsappUrl(text?: string): string {

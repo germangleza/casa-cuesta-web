@@ -86,3 +86,5 @@ img { max-width: 100%; height: auto; }
 .cita-form-dark button.cc-btn, .cita-form-dark button.btn { background: #fff !important; color: #111 !important; border-color: #fff !important; }
 .cita-form-dark button.cc-btn:hover { background: transparent !important; color: #fff !important; }
 .home-modern .cc-whatsapp { background: #0b0d2e; }
+.branch-services { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-wrap: wrap; gap: 8px; }
+.branch-services li { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid #b9b1a7; padding: 8px 12px; color: #3f3b36; }

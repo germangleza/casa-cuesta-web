@@ -2,30 +2,50 @@
 /**
  * Formulario de cita → abre WhatsApp (línea atendida por Life Agent) con la solicitud ya escrita.
  * Sustituye a envia.php / envia2.php del sitio anterior.
+ * Solo deja elegir las sucursales que ofrecen el servicio seleccionado.
  */
-import { SITE } from '../config/site.config';
+import { SITE, CITA_SERVICES } from '../config/site.config';
 interface Props { branch?: string; service?: string; dark?: boolean; }
-const { branch, service, dark = false } = Astro.props;
-const services = ['Traje a la medida', 'Camisa a la medida', 'Boda: frac, chaqué o traje', 'Zapatos', 'Telas y casimires', 'Otro'];
+const { branch, service = 'Traje a la medida', dark = false } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+const svc = CITA_SERVICES.find((s) => s.label === service) ?? CITA_SERVICES[0];
+const selectedBranch = SITE.branches.find((b) => b.name === branch && svc.branches.includes(b.slug))
+  ?? SITE.branches.find((b) => svc.branches.includes(b.slug));
 ---
 <form class:list={['cc-form', 'cita-form', { 'cita-form-dark': dark }]} data-whatsapp={SITE.whatsapp}>
   <input type="text" name="nombre" placeholder="Nombre" autocomplete="name" required aria-label="Nombre" />
   <input type="tel" name="telefono" placeholder="Teléfono" autocomplete="tel" aria-label="Teléfono" />
-  <label for={`servicio-${branch ?? 'general'}`}>Servicio</label>
-  <select id={`servicio-${branch ?? 'general'}`} name="servicio">
-    {services.map((s) => <option selected={s === service}>{s}</option>)}
+  <label for={`servicio-${uid}`}>Servicio</label>
+  <select id={`servicio-${uid}`} name="servicio" class="cita-servicio">
+    {CITA_SERVICES.map((s) => <option selected={s.label === svc.label} data-branches={s.branches.join(',')}>{s.label}</option>)}
   </select>
-  <label for={`sucursal-${branch ?? 'general'}`}>Sucursal</label>
-  <select id={`sucursal-${branch ?? 'general'}`} name="sucursal">
-    {SITE.branches.map((b) => <option selected={b.name === branch}>{b.name}</option>)}
+  <label for={`sucursal-${uid}`}>Sucursal</label>
+  <select id={`sucursal-${uid}`} name="sucursal" class="cita-sucursal">
+    {SITE.branches.map((b) => (
+      <option value={b.name} data-slug={b.slug} selected={b.slug === selectedBranch?.slug} disabled={!svc.branches.includes(b.slug)}>{b.name}</option>
+    ))}
   </select>
-  <label for={`fecha-${branch ?? 'general'}`}>Fecha preferida</label>
-  <input id={`fecha-${branch ?? 'general'}`} type="date" name="fecha" />
+  <label for={`fecha-${uid}`}>Fecha preferida</label>
+  <input id={`fecha-${uid}`} type="date" name="fecha" />
   <button type="submit" class="cc-btn cc-btn-dark btn btn-dark">Solicitar cita por WhatsApp</button>
   <p class="cita-note">Se abrirá WhatsApp con tu solicitud lista para enviar. Te confirmamos la cita por ese medio.</p>
 </form>
 <script>
   document.querySelectorAll<HTMLFormElement>('form.cita-form').forEach((form) => {
+    const svc = form.querySelector<HTMLSelectElement>('.cita-servicio')!;
+    const suc = form.querySelector<HTMLSelectElement>('.cita-sucursal')!;
+    const sync = () => {
+      const allowed = (svc.selectedOptions[0]?.dataset.branches ?? '').split(',');
+      let firstOk: HTMLOptionElement | null = null;
+      [...suc.options].forEach((o) => {
+        const ok = allowed.includes(o.dataset.slug ?? '');
+        o.disabled = !ok;
+        if (ok && !firstOk) firstOk = o;
+      });
+      if (suc.selectedOptions[0]?.disabled && firstOk) (firstOk as HTMLOptionElement).selected = true;
+    };
+    svc.addEventListener('change', sync);
+    sync();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(form);
@@ -38,7 +58,7 @@ const services = ['Traje a la medida', 'Camisa a la medida', 'Boda: frac, chaqu�
         d.get('fecha') ? `Fecha preferida: ${d.get('fecha')}` : '',
       ].filter(Boolean);
       const g = (window as any).gtag;
-      if (typeof g === 'function') g('event', 'generate_lead', { method: 'cita_whatsapp', sucursal: d.get('sucursal') });
+      if (typeof g === 'function') g('event', 'generate_lead', { method: 'cita_whatsapp', sucursal: d.get('sucursal'), servicio: d.get('servicio') });
       window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
   });

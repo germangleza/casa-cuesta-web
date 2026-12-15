@@ -4,7 +4,7 @@ import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
 import Faq from '../components/Faq.astro';
 import CitaBand from '../components/CitaBand.astro';
 import Related from '../components/Related.astro';
-import { SITE } from '../config/site.config';
+import { SITE, branchesFor } from '../config/site.config';
 
 const faqs = [
   {
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: '¿En qué sucursales puedo hacer mi traje a la medida?',
-    answer: `En cualquiera de nuestras cuatro sucursales en Ciudad de México: ${SITE.branches.map((b) => b.name).join(', ')}.`,
+    answer: `En ${branchesFor('Traje a la medida')}, en Ciudad de México. En Prado Sur además puedes elegir telas importadas por metro.`,
   },
 ];
 ---

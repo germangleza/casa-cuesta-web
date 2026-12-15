@@ -7,7 +7,9 @@ const url = `${SITE.url}/sucursales/${branch.slug}`;
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'ClothingStore',
+  '@type': branch.schemaType,
+  description: `${branch.tagline}.`,
+  makesOffer: branch.services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s } })),
   '@id': `${url}#store`,
   name: `${SITE.name} ${branch.name}`,
   url,

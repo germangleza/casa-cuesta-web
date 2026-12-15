@@ -4,12 +4,12 @@ import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
 import Faq from '../components/Faq.astro';
 import CitaBand from '../components/CitaBand.astro';
 import Related from '../components/Related.astro';
-import { SITE } from '../config/site.config';
+import { SITE, branchesFor } from '../config/site.config';
 
 const faqs = [
   {
-    question: '¿Rentan frac y chaqué para bodas?',
-    answer: 'Sí. Ofrecemos renta de fracs y chaqués, ajustados a las proporciones de cada cliente, además de confección a la medida para quien busca una pieza propia para la ceremonia.',
+    question: '¿Rentan chaqué para bodas?',
+    answer: `Sí. Rentamos chaqué en nuestras sucursales ${branchesFor('Renta de chaqué')}, ajustado a las proporciones de cada cliente. Si prefieres una pieza propia, también confeccionamos trajes y prendas de etiqueta a la medida.`,
   },
   {
     question: '¿Cuál es la diferencia entre frac y chaqué?',
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: '¿Hacen trajes para el novio, los padrinos y la familia?',
-    answer: 'Sí. Podemos vestir al novio y a su cortejo con trajes, fracs o chaqués, ya sea en renta o confeccionados a la medida.',
+    answer: 'Sí. Podemos vestir al novio y a su cortejo con chaqué en renta o con trajes confeccionados a la medida.',
   },
   {
     question: '¿Con cuánto tiempo de anticipación debo venir?',
@@ -25,21 +25,21 @@ const faqs = [
   },
   {
     question: '¿En qué sucursal atienden bodas?',
-    answer: `Puedes agendar tu cita para boda en cualquiera de nuestras sucursales de Ciudad de México: ${SITE.branches.map((b) => b.name).join(', ')}.`,
+    answer: `La renta de chaqué está en ${branchesFor('Renta de chaqué')}. Los trajes a la medida para boda los hacemos en ${branchesFor('Traje a la medida')}.`,
   },
 ];
 ---
 <BaseLayout
   variant="page"
-  title="Trajes para boda en CDMX: renta y confección de frac y chaqué"
-  description="Renta de frac y chaqué y trajes de novio a la medida en Ciudad de México. Sastrería de ceremonia para el novio y el cortejo. Agenda tu cita."
+  title="Trajes para boda en CDMX: renta de chaqué y traje a la medida"
+  description="Renta de chaqué y trajes de novio a la medida en Ciudad de México. Sastrería de ceremonia para el novio y el cortejo en Río Sena, Lilas y Prado Sur."
 >
   <BreadcrumbSchema items={[{ name: 'Bodas', url: '/bodas' }]} />
   <section class="page-hero" style="background-image:url('/images/bodas/boda1.webp')">
     <div class="page-hero-copy">
       <div class="eyebrow">Casa Cuesta · Bodas · Desde {SITE.foundingDate}</div>
-      <h1>Trajes de novio, frac y chaqué</h1>
-      <p>Sastrería de ceremonia para acompañar uno de los días más importantes: renta de etiqueta y confección a la medida.</p>
+      <h1>Trajes de novio a la medida y renta de chaqué</h1>
+      <p>Sastrería de ceremonia para acompañar uno de los días más importantes: renta de chaqué y confección a la medida.</p>
     </div>
   </section>
 
@@ -57,7 +57,7 @@ const faqs = [
   </section>
 
   <section class="gallery" aria-label="Galería de bodas">
-    <img src="/images/bodas/boda4.webp" alt="Frac para boda de noche" loading="lazy" />
+    <img src="/images/bodas/boda4.webp" alt="Prenda de etiqueta para boda" loading="lazy" />
     <img src="/images/bodas/boda3.webp" alt="Chaqué para ceremonia de día" loading="lazy" />
     <img src="/images/bodas/boda2.webp" alt="Detalle de traje de novio" loading="lazy" />
   </section>
@@ -67,12 +67,12 @@ const faqs = [
     <div class="split-copy dark">
       <div class="section-eyebrow">Etiqueta</div>
       <h2>Renta y confección a medida.</h2>
-      <p>Ofrecemos renta de fracs y chaqués, además de confección a la medida para quienes buscan una pieza propia para la ceremonia.</p>
+      <p>Rentamos chaqué en nuestras sucursales Río Sena y Lilas, y confeccionamos a la medida para quienes buscan una pieza propia para la ceremonia.</p>
       <p>Cada prenda de etiqueta se ajusta cuidadosamente a las proporciones del cliente para lograr comodidad, frescura y elegancia.</p>
     </div>
   </section>
 
   <Faq faqs={faqs} />
-  <CitaBand service="Boda: frac, chaqué o traje" title="Agenda tu cita para boda." />
+  <CitaBand service="Renta de chaqué" title="Agenda tu cita para boda." text="Elige renta de chaqué o traje a la medida y la sucursal que prefieras. Te confirmamos fecha y hora por WhatsApp." />
   <Related exclude="/bodas" />
 </BaseLayout>

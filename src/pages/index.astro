@@ -2,16 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import CitaForm from '../components/CitaForm.astro';
-import { SITE, whatsappUrl } from '../config/site.config';
+import { SITE, whatsappUrl, branchesFor } from '../config/site.config';
 
 const faqs = [
   {
     question: '¿Qué es Casa Cuesta?',
-    answer: `Casa Cuesta es una sastrería y casa de telas en Ciudad de México, fundada en ${SITE.foundingDate} por ${SITE.founder}. Ofrecemos sastrería a la medida, camisería, trajes de boda (renta y confección de frac y chaqué), zapatos Crownhill (en la sucursal Prado Sur) y una selección de casimires de casas textiles europeas.`,
+    answer: `Casa Cuesta es una sastrería y casa de telas en Ciudad de México, fundada en ${SITE.foundingDate} por ${SITE.founder}. Ofrecemos trajes y camisas a la medida, renta de chaqué, telas importadas y nacionales por metro, mercería de sastrería y zapatos Crownhill.`,
   },
   {
     question: '¿Dónde están las sucursales de Casa Cuesta?',
     answer: `Tenemos cuatro sucursales en Ciudad de México: ${SITE.branches.map((b) => `${b.name} (${b.street})`).join('; ')}.`,
+  },
+  {
+    question: '¿Qué encuentro en cada sucursal?',
+    answer: SITE.branches.map((b) => `${b.name}: ${b.services.join(', ').toLowerCase()}`).join('. ') + '.',
   },
   {
     question: '¿Qué marcas de telas manejan?',
@@ -19,7 +23,7 @@ const faqs = [
   },
   {
     question: '¿Necesito cita para un traje a la medida?',
-    answer: 'Puedes visitarnos en horario de sucursal, pero te recomendamos agendar una cita para que un asesor te acompañe en la elección del tejido, la toma de medidas y el diseño de tu prenda. Puedes agendar por WhatsApp o desde el formulario de esta página.',
+    answer: `Los trajes a la medida se hacen en ${branchesFor('Traje a la medida')}. Puedes visitarnos en horario de sucursal, pero te recomendamos agendar una cita para que un asesor te acompañe en la elección del tejido, la toma de medidas y el diseño de tu prenda.`,
   },
   {
     question: '¿Puedo consultar las telas antes de ir a la sucursal?',
@@ -32,7 +36,7 @@ const faqs = [
     <div class="cc-hero-content">
       <div class="cc-kicker">Casa Cuesta · Ciudad de México · Desde {SITE.foundingDate}</div>
       <h1>Sastrería a la medida <br />y telas finas.</h1>
-      <p>Desde {SITE.foundingDate} seleccionamos tejidos excepcionales y creamos trajes, camisas y prendas de etiqueta a la medida en nuestras cuatro sucursales de la Ciudad de México.</p>
+      <p>Desde {SITE.foundingDate} seleccionamos tejidos excepcionales y creamos trajes, camisas y prendas de etiqueta a la medida en la Ciudad de México.</p>
       <div class="cc-actions">
         <a class="cc-btn cc-btn-solid" href="#agendarcita">Agenda tu cita</a>
         <a class="cc-btn cc-btn-light" href="/sastreria-a-medida">Descubrir sastrería</a>
@@ -97,7 +101,7 @@ const faqs = [
     <div class="cc-text-inner">
       <div class="cc-eyebrow">Cuatro sucursales en CDMX</div>
       <h2>Una experiencia personal, de principio a fin.</h2>
-      <p>En Centro Histórico, Río Sena, Lilas y Prado Sur te acompañamos desde la elección del tejido hasta los últimos ajustes. Cada pieza puede personalizarse en corte, construcción y acabados para crear una prenda propia, pensada para durar.</p>
+      <p>En Río Sena, Lilas y Prado Sur te acompañamos desde la elección del tejido hasta los últimos ajustes de tu traje o camisa. En el Centro Histórico encuentras telas nacionales por metro y mercería de sastrería.</p>
       <a class="cc-btn cc-btn-light" href="/sucursales">Conocer sucursales</a>
     </div>
   </section>

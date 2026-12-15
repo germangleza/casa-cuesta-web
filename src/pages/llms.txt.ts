@@ -24,13 +24,13 @@ export const GET: APIRoute = async () => {
 ## Servicios
 - [Sastrería a la medida](${SITE.url}/sastreria-a-medida): trajes a la medida con casimires europeos y nacionales; tejido, corte, pruebas y acabados personalizados.
 - [Camisería](${SITE.url}/camiseria): camisas a la medida con molde propio; algodones, linos y mezclas.
-- [Bodas](${SITE.url}/bodas): renta de frac y chaqué y confección a la medida de prendas de etiqueta.
-- [Telas y marcas](${SITE.url}/marcas): Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield Fine Worsteds, Taylor and Stewart, Solbiati, Söktaş, Alumo, Barrington, Mileta.
+- [Bodas](${SITE.url}/bodas): renta de chaqué (Río Sena y Lilas) y trajes de novio a la medida.
+- [Telas y marcas](${SITE.url}/marcas): telas importadas por metro en Prado Sur; telas nacionales por metro y mercería en Centro Histórico. Casas: Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield Fine Worsteds, Taylor and Stewart, Solbiati, Söktaş, Alumo, Barrington, Mileta.
 - [Zapatos](${SITE.url}/zapatos): Crownhill, hechos en España con construcción Goodyear Welted. Disponibles solo en la sucursal Prado Sur.
 - Muestrario digital de tejidos: ${SITE.muestrarioUrl}
 
 ## Sucursales (Ciudad de México)
-${SITE.branches.map((b) => `- [Casa Cuesta ${b.name}](${SITE.url}/sucursales/${b.slug}): ${b.street}, ${b.locality}, ${b.zip}. Tel. ${b.phone}. ${b.hoursText}.`).join('\n')}
+${SITE.branches.map((b) => `- [Casa Cuesta ${b.name}](${SITE.url}/sucursales/${b.slug}): ${b.tagline}. ${b.street}, ${b.locality}, ${b.zip}. Tel. ${b.phone}. ${b.hoursText}.`).join('\n')}
 
 ## Blog
 ${posts.map((p) => `- [${p.data.title}](${SITE.url}/blog/${p.id}): ${p.data.tldr ?? p.data.description}`).join('\n')}
