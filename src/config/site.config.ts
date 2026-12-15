@@ -96,8 +96,9 @@ export const SITE = {
       hoursText: 'Lunes a viernes 10:00–19:00 · Sábado 10:00–15:00',
       openingHours: ['Mo-Fr 10:00-19:00', 'Sa 10:00-15:00'],
       geo: { lat: 19.426313, lng: -99.204937 },
+      zapatos: true,
       intro:
-        'En Lomas de Chapultepec, en la zona de Virreyes. Un espacio tranquilo para elegir tu tejido y hacer tus pruebas de sastrería con calma.',
+        'En Lomas de Chapultepec, en la zona de Virreyes. Un espacio tranquilo para elegir tu tejido y hacer tus pruebas de sastrería con calma. Es la única sucursal donde encuentras los zapatos Crownhill.',
     },
   ],
 

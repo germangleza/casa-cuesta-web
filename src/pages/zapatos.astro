@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import CitaBand from '../components/CitaBand.astro';
 import Related from '../components/Related.astro';
 import { SITE } from '../config/site.config';
+const prado = SITE.branches.find((b) => b.slug === 'prado-sur');
 
 const faqs = [
   {
@@ -17,21 +18,21 @@ const faqs = [
   },
   {
     question: '¿Dónde puedo ver los zapatos Crownhill en CDMX?',
-    answer: `En Casa Cuesta, en Ciudad de México. Escríbenos por WhatsApp para confirmar en qué sucursal están el modelo y la talla que buscas (${SITE.branches.map((b) => b.name).join(', ')}).`,
+    answer: `Únicamente en Casa Cuesta Prado Sur (${prado?.street}, ${prado?.locality}). Te recomendamos escribirnos por WhatsApp para confirmar modelo y talla antes de tu visita.`,
   },
 ];
 ---
 <BaseLayout
   variant="page"
   title="Zapatos Crownhill en CDMX: hechos en España, Goodyear Welted"
-  description="Zapatos Crownhill para caballero en Ciudad de México: hechos a mano en España con construcción Goodyear Welted que permite resolarlos. Casa Cuesta."
+  description="Zapatos Crownhill para caballero en CDMX, disponibles en Casa Cuesta Prado Sur: hechos en España con construcción Goodyear Welted que permite resolarlos."
 >
   <BreadcrumbSchema items={[{ name: 'Zapatos', url: '/zapatos' }]} />
   <section class="page-hero" style="background-image:url('/images/zapatos/zapato1.webp')">
     <div class="page-hero-copy">
       <div class="eyebrow">Casa Cuesta · Crownhill Shoes</div>
       <h1>Zapatos hechos en España, construcción Goodyear Welted</h1>
-      <p>Calzado artesanal construido para combinar elegancia, comodidad y durabilidad.</p>
+      <p>Calzado artesanal construido para combinar elegancia, comodidad y durabilidad. Disponible en nuestra sucursal <a href="/sucursales/prado-sur" style="text-decoration:underline">Prado Sur</a>.</p>
     </div>
   </section>
 
@@ -54,6 +55,6 @@ const faqs = [
   </section>
 
   <Faq faqs={faqs} />
-  <CitaBand service="Zapatos" title="Agenda tu visita." />
+  <CitaBand service="Zapatos" branch="Prado Sur" title="Agenda tu visita en Prado Sur." text="Los zapatos Crownhill están en nuestra sucursal Prado Sur. Escríbenos para confirmar modelo y talla antes de tu visita." />
   <Related exclude="/zapatos" />
 </BaseLayout>

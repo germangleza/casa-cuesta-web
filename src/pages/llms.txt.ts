@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
 - [Camisería](${SITE.url}/camiseria): camisas a la medida con molde propio; algodones, linos y mezclas.
 - [Bodas](${SITE.url}/bodas): renta de frac y chaqué y confección a la medida de prendas de etiqueta.
 - [Telas y marcas](${SITE.url}/marcas): Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield Fine Worsteds, Taylor and Stewart, Solbiati, Söktaş, Alumo, Barrington, Mileta.
-- [Zapatos](${SITE.url}/zapatos): Crownhill, hechos en España con construcción Goodyear Welted.
+- [Zapatos](${SITE.url}/zapatos): Crownhill, hechos en España con construcción Goodyear Welted. Disponibles solo en la sucursal Prado Sur.
 - Muestrario digital de tejidos: ${SITE.muestrarioUrl}
 
 ## Sucursales (Ciudad de México)

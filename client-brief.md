@@ -13,7 +13,7 @@
   2. Camisería a la medida
   3. Bodas: renta de frac y chaqué y confección a la medida
   4. Telas y casimires de casas europeas (Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield, Taylor and Stewart, Solbiati, Söktaş, Alumo, Barrington, Mileta)
-  5. Zapatos Crownhill (España, Goodyear Welted)
+  5. Zapatos Crownhill (España, Goodyear Welted) — solo en sucursal Prado Sur
 - **Zona de operación:** Ciudad de México (4 sucursales)
 - **Contacto público:** WhatsApp de citas +1 256 956 4201 (línea atendida por Life Agent) · contactocuesta@casacuesta.com.mx
   - Centro Histórico: Av. 5 de Mayo 29, 06000 · 55 5512 0766
@@ -77,6 +77,6 @@
 ### Pendientes de confirmar con el cliente
 
 - Si la casa matriz sigue en Isabel la Católica 37 (directorios) o solo en 5 de Mayo 29.
-- Si todas las sucursales ofrecen todos los servicios (zapatos, renta de etiqueta).
+- Si todas las sucursales ofrecen renta de etiqueta (zapatos: confirmado solo Prado Sur).
 - Si venden tela por metro sin confección.
 - Tiempos aproximados de un traje y número de pruebas (para enriquecer FAQs).
