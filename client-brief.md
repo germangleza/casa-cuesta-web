@@ -33,7 +33,7 @@
 ## Posicionamiento
 
 - **Propuesta de valor (una frase):** Más de un siglo seleccionando telas y construyendo prendas a la medida con atención personal.
-- **Diferenciadores reales:** Fundada en 1923 por Antonio Cuesta Guerra; casimires de grandes casas europeas; 4 sucursales en zonas clave de CDMX; renta y confección de etiqueta; muestrario digital de tejidos.
+- **Diferenciadores reales:** Fundada en 1923 (año oficial confirmado por el cliente) por Antonio Cuesta Guerra; casimires de grandes casas europeas; 4 sucursales en zonas clave de CDMX; renta y confección de etiqueta; muestrario digital de tejidos.
 - **Pruebas / credenciales:** 1923; 366 reseñas en Google Maps (4.7 en Centro Histórico); notas en Quién (2022) y American Express Business Masters (2021).
 - **Qué NO somos:** No prometer tiempos de entrega ni precios en el sitio hasta que el cliente los confirme.
 - **Llamado a la acción principal:** Agendar cita (WhatsApp de Life Agent).
@@ -72,11 +72,10 @@
 - **Hosting:** sitio en Vercel; correo permanece en el cPanel de 123 Reg (no tocar registros MX). DNS en Akky.
 - **Google Search Console / Analytics:** no existen aún; crear con cuenta de Life Agent/Maguey y dar acceso al cliente.
 - **Contenido existente a migrar:** URLs .html antiguas redirigidas con 301 en `vercel.json`.
-- **Formulario:** el anterior `envia.php` enviaba a amayacuesta@ y juancarlos@; el nuevo abre WhatsApp con la solicitud. [confirmar si también quieren copia por correo]
+- **Formulario:** el anterior `envia.php` enviaba a amayacuesta@ y juancarlos@; el nuevo abre WhatsApp con la solicitud. Confirmado: sin copia por correo.
 
 ### Pendientes de confirmar con el cliente
 
-- Año de fundación oficial (sitio dice 1923; prensa menciona 1914).
 - Si la casa matriz sigue en Isabel la Católica 37 (directorios) o solo en 5 de Mayo 29.
 - Si todas las sucursales ofrecen todos los servicios (zapatos, renta de etiqueta).
 - Si venden tela por metro sin confección.
