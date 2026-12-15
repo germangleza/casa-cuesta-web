@@ -28,6 +28,7 @@ const ga = SITE.analytics.googleAnalyticsId;
 <html lang={SITE.lang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -66,6 +67,23 @@ const ga = SITE.analytics.googleAnalyticsId;
     </main>
     <slot name="after-main" />
     <Footer />
+    <script>
+      // Motion: aparición suave de bloques al hacer scroll
+      const sel = 'main section:not(.cc-hero):not(.page-hero) :is(h2, h3, p, .cc-btn, .btn, img, .cc-card, .location-card-modern, details, figure, form, .branch-facts, .branch-services, .section-eyebrow, .eyebrow, .cc-eyebrow, .cc-kicker, .split-image, .cc-cta-links, .cc-related-grid > a, .branch-map, .cc-signature)';
+      const all = [...document.querySelectorAll<HTMLElement>(sel)];
+      const set = new Set(all);
+      const items = all.filter((el) => { let p = el.parentElement; while (p) { if (set.has(p)) return false; p = p.parentElement; } return true; });
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io?.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+      items.forEach((el) => {
+        el.classList.add('reveal');
+        if (el.tagName === 'IMG' || el.classList.contains('split-image')) el.classList.add('reveal-img');
+        const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => items.includes(c as HTMLElement)) : [];
+        el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 5) * 90}ms`);
+        if (io) io.observe(el); else el.classList.add('is-in');
+      });
+    </script>
     <script>
       // Medición de conversiones: clics a WhatsApp y teléfono (GA4 si está configurado)
       document.addEventListener('click', (e) => {

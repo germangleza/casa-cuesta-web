@@ -102,3 +102,34 @@ img { max-width: 100%; height: auto; }
 .home-modern .cc-fabrics .cc-btn:hover,
 .home-modern .cc-text-section .cc-btn:hover,
 .home-modern .cc-fabric-feature .cc-btn:hover { background: #fff !important; color: #111 !important; }
+
+/* Portada en celular: hero a pantalla completa y texto 2px más grande */
+@media (max-width: 900px) {
+  .home-modern .cc-hero { min-height: 100vh; min-height: 100svh; }
+  .home-modern .cc-hero p { font-size: 17px; }
+}
+
+/* ===== Motion ===== */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.js .reveal.reveal-img { transform: scale(1.04); transition-duration: 1.2s; }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.cc-hero, .page-hero { overflow: hidden; }
+.js .cc-hero-content > *, .js .page-hero-copy > * { animation: heroIn 1s cubic-bezier(.2,.7,.2,1) both; }
+.js .cc-hero-content > :nth-child(2), .js .page-hero-copy > :nth-child(2) { animation-delay: .12s; }
+.js .cc-hero-content > :nth-child(3), .js .page-hero-copy > :nth-child(3) { animation-delay: .24s; }
+.js .cc-hero-content > :nth-child(4) { animation-delay: .36s; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+.cc-btn, .btn, .cc-cta-links a, .location-google-btn { transition: background-color .3s ease, color .3s ease, transform .3s ease, border-color .3s ease; }
+.cc-btn:hover, .btn:hover, .cc-cta-links a:hover { transform: translateY(-2px); }
+.intro-image, .gallery img, .cc-intro img { transition: transform 1.2s ease; }
+.intro-grid:hover .intro-image, .gallery img:hover, .cc-intro-grid:hover img { transform: scale(1.03); }
+.gallery, .intro-grid > :first-child, .cc-intro-grid > :first-child { overflow: hidden; }
+.cc-related-grid a { transition: padding-left .35s ease; }
+.cc-related-grid a:hover { padding-left: 8px; }
+.cc-faq details p { animation: faqOpen .4s ease; }
+@keyframes faqOpen { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+}
+.js :is(.cc-btn, .btn, .cc-cta-links).reveal.is-in:hover { transform: translateY(-2px); }
+.js .gallery img.reveal.is-in:hover { transform: scale(1.03); }
