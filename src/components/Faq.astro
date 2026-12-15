@@ -1,0 +1,24 @@
+---
+/** Preguntas frecuentes visibles + FAQPage JSON-LD (SEO y GEO). */
+import FAQSchema from './schema/FAQSchema.astro';
+interface FAQ { question: string; answer: string; }
+interface Props { faqs: FAQ[]; title?: string; eyebrow?: string; }
+const { faqs, title = 'Preguntas frecuentes.', eyebrow = 'Resolvemos tus dudas' } = Astro.props;
+---
+<FAQSchema faqs={faqs} />
+<section class="cc-faq" id="preguntas-frecuentes" aria-labelledby="faq-title">
+  <div class="cc-faq-inner">
+    <div class="cc-faq-head">
+      <div class="section-eyebrow">{eyebrow}</div>
+      <h2 id="faq-title">{title}</h2>
+    </div>
+    <div class="cc-faq-list">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

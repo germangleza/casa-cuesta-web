@@ -1,21 +1,26 @@
 ---
-/** JSON-LD de Organization o LocalBusiness. Incluir una vez por sitio (en BaseLayout). */
+/** JSON-LD de Organization / LocalBusiness / ClothingStore. Incluir una vez por sitio (en BaseLayout). */
 import { SITE, socialUrls } from '../../config/site.config';
 
 const b = SITE.business;
-const isLocal = b.type === 'LocalBusiness';
+const isLocal = b.type !== 'Organization';
 
 const schema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': b.type,
+  '@id': `${SITE.url}/#organization`,
   name: SITE.name,
   legalName: b.legalName,
   url: SITE.url,
   logo: new URL(SITE.logo, SITE.url).href,
-  email: b.email,
+  image: new URL(SITE.ogImage, SITE.url).href,
+  description: SITE.description,
   telephone: b.phone,
   sameAs: socialUrls(),
 };
+if (b.email) schema.email = b.email;
+if (SITE.foundingDate) schema.foundingDate = SITE.foundingDate;
+if (SITE.founder) schema.founder = { '@type': 'Person', name: SITE.founder };
 
 if (isLocal && b.address.city) {
   schema.address = {
@@ -30,6 +35,9 @@ if (isLocal && b.address.city) {
     schema.geo = { '@type': 'GeoCoordinates', latitude: b.geo.lat, longitude: b.geo.lng };
   }
   if (b.openingHours.length) schema.openingHours = b.openingHours;
+}
+if (SITE.branches?.length) {
+  schema.department = SITE.branches.map((br) => ({ '@id': `${SITE.url}/sucursales/${br.slug}#store` }));
 }
 ---
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />

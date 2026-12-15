@@ -1,0 +1,30 @@
+---
+/** JSON-LD ClothingStore para una sucursal. Uso: <LocalBusinessSchema branch={branch} /> */
+import { SITE, type Branch } from '../../config/site.config';
+interface Props { branch: Branch; }
+const { branch } = Astro.props;
+const url = `${SITE.url}/sucursales/${branch.slug}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  '@id': `${url}#store`,
+  name: `${SITE.name} ${branch.name}`,
+  url,
+  image: new URL(SITE.ogImage, SITE.url).href,
+  telephone: branch.phone,
+  parentOrganization: { '@id': `${SITE.url}/#organization` },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: branch.street,
+    addressLocality: `${branch.locality}, Ciudad de México`,
+    addressRegion: 'CDMX',
+    postalCode: branch.zip,
+    addressCountry: 'MX',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: branch.geo.lat, longitude: branch.geo.lng },
+  openingHours: branch.openingHours,
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Casa Cuesta ${branch.street} ${branch.zip}`)}`,
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

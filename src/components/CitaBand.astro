@@ -1,0 +1,25 @@
+---
+import CitaForm from './CitaForm.astro';
+import { SITE } from '../config/site.config';
+interface Props { title?: string; text?: string; branch?: string; service?: string; }
+const {
+  title = 'Agenda tu cita.',
+  text = 'Elige el servicio y la sucursal que prefieras. Te confirmamos fecha y hora por WhatsApp.',
+  branch, service,
+} = Astro.props;
+---
+<section class="cc-cta-band" id="cita" aria-labelledby="cita-title">
+  <div class="cc-cta-inner">
+    <div>
+      <div class="section-eyebrow">Atención personalizada</div>
+      <h2 id="cita-title">{title}</h2>
+      <p>{text}</p>
+      <p>¿Quieres ver tejidos antes de tu visita? Consulta el muestrario digital con la disponibilidad actual.</p>
+      <div class="cc-cta-links">
+        <a href={SITE.muestrarioUrl} target="_blank" rel="noopener">Ver muestrario</a>
+        <a href="/sucursales">Ver sucursales</a>
+      </div>
+    </div>
+    <CitaForm dark branch={branch} service={service} />
+  </div>
+</section>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
+import Faq from '../components/Faq.astro';
+import CitaBand from '../components/CitaBand.astro';
+import Related from '../components/Related.astro';
+import { SITE } from '../config/site.config';
+
+const faqs = [
+  {
+    question: '¿Qué hace diferente a una camisa a la medida?',
+    answer: 'Cada camisa se desarrolla a partir de un molde propio, definido según las medidas, proporciones y preferencias de cada cliente, en lugar de partir de una talla estándar.',
+  },
+  {
+    question: '¿Qué telas manejan para camisas?',
+    answer: 'Una selección de algodones, linos y mezclas, incluyendo popelinas de importación de casas como Alumo y Söktaş. Puedes consultar disponibilidad en el muestrario digital.',
+  },
+  {
+    question: '¿Qué puedo personalizar en mi camisa?',
+    answer: 'Cuellos, puños, botonadura, iniciales y acabados se eligen uno a uno según el estilo y el uso que le darás a la camisa.',
+  },
+  {
+    question: '¿Dónde puedo mandar a hacer camisas a la medida en CDMX?',
+    answer: `En cualquiera de las cuatro sucursales de Casa Cuesta: ${SITE.branches.map((b) => b.name).join(', ')}. Te recomendamos agendar una cita para la toma de medidas.`,
+  },
+];
+---
+<BaseLayout
+  variant="page"
+  title="Camisas a la medida en CDMX: molde propio y telas finas"
+  description="Camisas a la medida en Ciudad de México con molde propio para cada cliente. Algodones, linos y popelinas de importación. Cuello, puño e iniciales a su gusto."
+>
+  <BreadcrumbSchema items={[{ name: 'Camisería', url: '/camiseria' }]} />
+  <section class="page-hero" style="background-image:url('/images/camiseria/cam1.webp')">
+    <div class="page-hero-copy">
+      <div class="eyebrow">Casa Cuesta · Camisería · Desde {SITE.foundingDate}</div>
+      <h1>Camisas a la medida</h1>
+      <p>Camisas creadas a partir de un molde desarrollado para cada cliente.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="intro-grid">
+      <img class="intro-image" src="/images/camiseria/cam2.webp" alt="Camisa a la medida con tela de algodón fino" loading="lazy" />
+      <div>
+        <div class="section-eyebrow">Precisión y comodidad</div>
+        <h2>Una camisa verdaderamente personal.</h2>
+        <p>Cada camisa se desarrolla a partir de un molde propio, definido según las medidas, proporciones y preferencias de cada cliente.</p>
+        <p>Trabajamos con una cuidada selección de algodones, linos y mezclas para conseguir comodidad, precisión y una caída limpia en cada pieza.</p>
+        <a class="btn btn-dark" href="#cita">Agendar cita</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="split-section">
+    <div class="split-copy">
+      <div class="section-eyebrow">A su gusto</div>
+      <h2>Cada detalle cuenta.</h2>
+      <p>Cuellos, puños, botonadura, iniciales y acabados se eligen uno a uno para crear una camisa que responda al estilo y uso de cada cliente.</p>
+    </div>
+    <div class="split-image" style="background-image:url('/images/camiseria/cam3.webp')" role="img" aria-label="Detalle de cuello y puño de camisa a la medida"></div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CitaBand service="Camisa a la medida" title="Agenda tu cita de camisería." />
+  <Related exclude="/camiseria" />
+</BaseLayout>

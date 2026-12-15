@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
+import Faq from '../components/Faq.astro';
+import CitaBand from '../components/CitaBand.astro';
+import Related from '../components/Related.astro';
+import { SITE } from '../config/site.config';
+
+const faqs = [
+  {
+    question: '¿Qué marca de zapatos venden en Casa Cuesta?',
+    answer: 'Crownhill Shoes, calzado producido artesanalmente en España con pieles seleccionadas una a una por su calidad, textura y comportamiento.',
+  },
+  {
+    question: '¿Qué es la construcción Goodyear Welted?',
+    answer: 'Es un método de construcción en el que la suela se cose a una vira que une el corte y la plantilla. Aporta estructura y resistencia, y permite reparar y cambiar la suela (resolar) para prolongar la vida del zapato.',
+  },
+  {
+    question: '¿Dónde puedo ver los zapatos Crownhill en CDMX?',
+    answer: `En Casa Cuesta, en Ciudad de México. Escríbenos por WhatsApp para confirmar en qué sucursal están el modelo y la talla que buscas (${SITE.branches.map((b) => b.name).join(', ')}).`,
+  },
+];
+---
+<BaseLayout
+  variant="page"
+  title="Zapatos Crownhill en CDMX: hechos en España, Goodyear Welted"
+  description="Zapatos Crownhill para caballero en Ciudad de México: hechos a mano en España con construcción Goodyear Welted que permite resolarlos. Casa Cuesta."
+>
+  <BreadcrumbSchema items={[{ name: 'Zapatos', url: '/zapatos' }]} />
+  <section class="page-hero" style="background-image:url('/images/zapatos/zapato1.webp')">
+    <div class="page-hero-copy">
+      <div class="eyebrow">Casa Cuesta · Crownhill Shoes</div>
+      <h1>Zapatos hechos en España, construcción Goodyear Welted</h1>
+      <p>Calzado artesanal construido para combinar elegancia, comodidad y durabilidad.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="intro-grid">
+      <img class="intro-image" src="/images/zapatos/zapato2.webp" alt="Zapato Crownhill de piel hecho en España" loading="lazy" />
+      <div>
+        <div class="section-eyebrow">Crownhill Shoes</div>
+        <h2>Artesanía que trasciende.</h2>
+        <p>Nuestra selección de Crownhill se produce artesanalmente en España, con pieles escogidas una a una por su calidad, textura y comportamiento.</p>
+        <p>La construcción Goodyear Welted aporta estructura, resistencia y la posibilidad de prolongar la vida del calzado mediante reparaciones y resolado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="Galería de zapatos">
+    <img src="/images/zapatos/zapato3.webp" alt="Zapatos de vestir Crownhill" loading="lazy" />
+    <img src="/images/zapatos/zapato4.webp" alt="Detalle de costura Goodyear Welted" loading="lazy" />
+    <img src="/images/zapatos/zapato5.webp" alt="Par de zapatos de piel para caballero" loading="lazy" />
+  </section>
+
+  <Faq faqs={faqs} />
+  <CitaBand service="Zapatos" title="Agenda tu visita." />
+  <Related exclude="/zapatos" />
+</BaseLayout>

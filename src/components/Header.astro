@@ -1,0 +1,40 @@
+---
+import { SITE } from '../config/site.config';
+interface Props { home?: boolean; solid?: boolean; }
+const { home = false, solid = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const links = [
+  { href: '/sastreria-a-medida', label: 'Sastrería a medida' },
+  { href: '/camiseria', label: 'Camisería' },
+  { href: '/bodas', label: 'Bodas' },
+  { href: '/marcas', label: 'Marcas' },
+  { href: '/zapatos', label: 'Zapatos' },
+  { href: '/sucursales', label: 'Sucursales' },
+];
+---
+<header class:list={['cc-header', { 'cc-header-solid': solid }]} id="siteHeader">
+  <a class="cc-logo" href="/" aria-label={`${SITE.name}, inicio`}>
+    <img src={SITE.logoLight} alt={SITE.name} width="190" height="45" />
+  </a>
+  <nav class="cc-nav" id="mainNav" aria-label="Navegación principal">
+    {links.map((l) => (
+      <a href={l.href} class:list={{ active: path === l.href || path.startsWith(l.href + '/') }}>{l.label}</a>
+    ))}
+    <a class={home ? '' : 'fabric-link'} href={SITE.muestrarioUrl} target="_blank" rel="noopener">Disponibilidad de tejidos</a>
+    <a class="cc-nav-cta" href="/#agendarcita">Agenda una cita</a>
+  </nav>
+  <button class="cc-menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+</header>
+<script>
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('mainNav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    btn.textContent = open ? '×' : '☰';
+    btn.setAttribute('aria-expanded', String(!!open));
+  });
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

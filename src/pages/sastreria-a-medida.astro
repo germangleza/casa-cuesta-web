@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
+import Faq from '../components/Faq.astro';
+import CitaBand from '../components/CitaBand.astro';
+import Related from '../components/Related.astro';
+import { SITE } from '../config/site.config';
+
+const faqs = [
+  {
+    question: '¿Cómo es el proceso de un traje a la medida en Casa Cuesta?',
+    answer: 'Empieza con la elección del tejido y una conversación sobre el uso y el estilo de la prenda. Después tomamos medidas, definimos corte y detalles, y hacemos las pruebas necesarias hasta lograr una caída precisa antes de los acabados finales.',
+  },
+  {
+    question: '¿Qué detalles puedo personalizar?',
+    answer: 'Además del tejido, puedes elegir botones, forros, solapas, bolsillos, ojales y otros acabados que definen el carácter de cada pieza.',
+  },
+  {
+    question: '¿Qué telas puedo elegir para mi traje?',
+    answer: 'Casimires de importación de casas como Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield Fine Worsteds y Taylor and Stewart, además de destacadas telas nacionales. Puedes consultar la disponibilidad en el muestrario digital.',
+  },
+  {
+    question: '¿Cuánto tiempo tarda un traje a la medida?',
+    answer: 'Depende del tejido elegido y del número de pruebas. En tu primera cita te damos una fecha estimada de entrega para que puedas planear con tiempo, sobre todo si es para un evento.',
+  },
+  {
+    question: '¿En qué sucursales puedo hacer mi traje a la medida?',
+    answer: `En cualquiera de nuestras cuatro sucursales en Ciudad de México: ${SITE.branches.map((b) => b.name).join(', ')}.`,
+  },
+];
+---
+<BaseLayout
+  variant="page"
+  title="Sastrería a la medida en CDMX: trajes hechos para usted"
+  description="Trajes a la medida en Ciudad de México con casimires europeos y nacionales. Tejido, corte, pruebas y acabados personalizados. Sastrería desde 1923."
+>
+  <BreadcrumbSchema items={[{ name: 'Sastrería a medida', url: '/sastreria-a-medida' }]} />
+  <section class="page-hero" style="background-image:url('/images/sastreriamedida/sas4.webp')">
+    <div class="page-hero-copy">
+      <div class="eyebrow">Casa Cuesta · Ciudad de México · Desde {SITE.foundingDate}</div>
+      <h1>Sastrería a la medida en Ciudad de México</h1>
+      <p>Una prenda a medida comienza con el tejido y termina en los detalles que la hacen verdaderamente suya.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="intro-grid">
+      <img class="intro-image" src="/images/sastreriamedida/sas1.webp" alt="Sastre trabajando un traje a la medida en Casa Cuesta" loading="lazy" />
+      <div>
+        <div class="section-eyebrow">Nuestro oficio</div>
+        <h2>Hecho para usted.</h2>
+        <p>Entendemos la sastrería como una forma de construir estilo personal. Cada traje parte de las proporciones, preferencias y necesidades de quien lo llevará.</p>
+        <p>Desde la elección del tejido hasta el corte, las pruebas y los acabados, cuidamos cada decisión para lograr equilibrio, comodidad y una caída precisa.</p>
+        <a class="btn btn-dark" href="#cita">Agendar cita</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="Galería de sastrería">
+    <img src="/images/sastreriamedida/sas5.webp" alt="Detalle de solapa y costura de un saco a la medida" loading="lazy" />
+    <img src="/images/sastreriamedida/sas2.webp" alt="Prueba de un traje a la medida" loading="lazy" />
+    <img src="/images/sastreriamedida/sas3.webp" alt="Traje terminado de Casa Cuesta" loading="lazy" />
+  </section>
+
+  <section class="split-section">
+    <div class="split-image" style="background-image:url('/images/sastreriamedida/sas7.webp')" role="img" aria-label="Botones, forros y acabados para personalizar un traje"></div>
+    <div class="split-copy dark">
+      <div class="section-eyebrow">Personalización</div>
+      <h2>Los detalles hacen la diferencia.</h2>
+      <p>La personalización va más allá del tejido: botones, forros, solapas, bolsillos, ojales y otros acabados permiten definir el carácter de cada pieza.</p>
+      <p>El resultado es una prenda única, construida a su medida y pensada para formar parte de su guardarropa durante años.</p>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CitaBand service="Traje a la medida" title="Agenda tu cita de sastrería." />
+  <Related exclude="/sastreria-a-medida" />
+</BaseLayout>

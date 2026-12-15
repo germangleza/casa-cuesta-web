@@ -1,0 +1,20 @@
+---
+interface Props { exclude?: string; }
+const { exclude } = Astro.props;
+const items = [
+  { href: '/sastreria-a-medida', label: 'Sastrería a medida', text: 'Trajes construidos a partir de sus medidas y su estilo.' },
+  { href: '/camiseria', label: 'Camisería', text: 'Camisas con molde propio, cuello y puño a su gusto.' },
+  { href: '/bodas', label: 'Bodas', text: 'Renta y confección de frac, chaqué y traje de novio.' },
+  { href: '/marcas', label: 'Telas y marcas', text: 'Casimires de las grandes casas textiles europeas.' },
+  { href: '/zapatos', label: 'Zapatos', text: 'Crownhill, hechos en España con construcción Goodyear Welted.' },
+].filter((i) => i.href !== exclude).slice(0, 4);
+---
+<section class="cc-related" aria-labelledby="related-title">
+  <div class="cc-related-inner">
+    <div class="section-eyebrow cc-eyebrow-s">Casa Cuesta</div>
+    <h2 id="related-title">También en Casa Cuesta.</h2>
+    <div class="cc-related-grid">
+      {items.map((i) => <a href={i.href}>{i.label}<span>{i.text}</span></a>)}
+    </div>
+  </div>
+</section>

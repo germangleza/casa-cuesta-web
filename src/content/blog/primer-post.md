@@ -3,7 +3,7 @@ title: "Post de ejemplo: cómo escribir en este blog"
 description: "Este es un post de ejemplo. Duplícalo, cambia el frontmatter y escribe en Markdown. El sitio se actualiza solo al hacer push."
 pubDate: 2026-01-15
 tags: ["ejemplo", "tutorial"]
-draft: false
+draft: true
 ---
 
 ## Cómo funciona

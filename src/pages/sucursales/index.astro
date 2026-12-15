@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../components/schema/LocalBusinessSchema.astro';
+import CitaBand from '../../components/CitaBand.astro';
+import { SITE } from '../../config/site.config';
+const q = (b: (typeof SITE.branches)[number]) => encodeURIComponent(`Casa Cuesta ${b.street}, ${b.locality}, ${b.zip} Ciudad de México`);
+---
+<BaseLayout
+  variant="page"
+  title="Sucursales en CDMX: Centro, Río Sena, Lilas y Prado Sur"
+  description="Cuatro sucursales de Casa Cuesta en Ciudad de México: Centro Histórico, Río Sena, Lilas y Prado Sur. Direcciones, horarios, teléfonos y cómo llegar."
+>
+  <BreadcrumbSchema items={[{ name: 'Sucursales', url: '/sucursales' }]} />
+  {SITE.branches.map((b) => <LocalBusinessSchema branch={b} />)}
+  <section class="page-hero" style="background-image:url('/images/img3.webp')">
+    <div class="page-hero-copy">
+      <div class="eyebrow">Casa Cuesta · Ciudad de México</div>
+      <h1>Sucursales de Casa Cuesta en CDMX</h1>
+      <p>Cuatro espacios en Ciudad de México para descubrir nuestras telas, sastrería y colecciones.</p>
+    </div>
+  </section>
+
+  <section class="locations">
+    <div class="locations-head">
+      <div class="section-eyebrow">Ciudad de México</div>
+      <h2>Nuestras sucursales.</h2>
+      <p>Visítanos en la ubicación que te resulte más conveniente. Nuestro equipo puede orientarte en tejidos, sastrería, camisería y producto terminado.</p>
+    </div>
+    <div class="location-grid-modern">
+      {SITE.branches.map((b, i) => (
+        <article class="location-card-modern" id={b.slug}>
+          <div class="location-map-modern">
+            <iframe src={`https://www.google.com/maps?q=${q(b)}&output=embed`} title={`Mapa de Casa Cuesta ${b.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="location-map-badge">0{i + 1} · CDMX</div>
+          </div>
+          <div class="location-card-body">
+            <div class="location-card-topline"><span>Casa Cuesta</span><span>Desde {SITE.foundingDate}</span></div>
+            <h3><a href={`/sucursales/${b.slug}`}>{b.name}</a></h3>
+            <p class="location-address">{b.street}, {b.locality}, {b.zip} Ciudad de México</p>
+            <div class="location-meta">
+              <div><span class="location-meta-label">Horario</span><strong>{b.hoursText}</strong></div>
+              <div><span class="location-meta-label">Teléfono</span><strong><a href={`tel:${b.phone.replace(/\s/g, '')}`}>{b.phone}</a></strong></div>
+            </div>
+            <a class="location-google-btn" href={`/sucursales/${b.slug}`}>
+              <span class="location-google-mark" aria-hidden="true">→</span>
+              <span>Ver sucursal y agendar</span>
+              <span class="location-google-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CitaBand />
+</BaseLayout>

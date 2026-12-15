@@ -1,0 +1,45 @@
+---
+/**
+ * Formulario de cita → abre WhatsApp (línea atendida por Life Agent) con la solicitud ya escrita.
+ * Sustituye a envia.php / envia2.php del sitio anterior.
+ */
+import { SITE } from '../config/site.config';
+interface Props { branch?: string; service?: string; dark?: boolean; }
+const { branch, service, dark = false } = Astro.props;
+const services = ['Traje a la medida', 'Camisa a la medida', 'Boda: frac, chaqué o traje', 'Zapatos', 'Telas y casimires', 'Otro'];
+---
+<form class:list={['cc-form', 'cita-form', { 'cita-form-dark': dark }]} data-whatsapp={SITE.whatsapp}>
+  <input type="text" name="nombre" placeholder="Nombre" autocomplete="name" required aria-label="Nombre" />
+  <input type="tel" name="telefono" placeholder="Teléfono" autocomplete="tel" aria-label="Teléfono" />
+  <label for={`servicio-${branch ?? 'general'}`}>Servicio</label>
+  <select id={`servicio-${branch ?? 'general'}`} name="servicio">
+    {services.map((s) => <option selected={s === service}>{s}</option>)}
+  </select>
+  <label for={`sucursal-${branch ?? 'general'}`}>Sucursal</label>
+  <select id={`sucursal-${branch ?? 'general'}`} name="sucursal">
+    {SITE.branches.map((b) => <option selected={b.name === branch}>{b.name}</option>)}
+  </select>
+  <label for={`fecha-${branch ?? 'general'}`}>Fecha preferida</label>
+  <input id={`fecha-${branch ?? 'general'}`} type="date" name="fecha" />
+  <button type="submit" class="cc-btn cc-btn-dark btn btn-dark">Solicitar cita por WhatsApp</button>
+  <p class="cita-note">Se abrirá WhatsApp con tu solicitud lista para enviar. Te confirmamos la cita por ese medio.</p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.cita-form').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const lines = [
+        'Hola, quiero agendar una cita en Casa Cuesta.',
+        `Nombre: ${d.get('nombre') || ''}`,
+        d.get('telefono') ? `Teléfono: ${d.get('telefono')}` : '',
+        `Servicio: ${d.get('servicio')}`,
+        `Sucursal: ${d.get('sucursal')}`,
+        d.get('fecha') ? `Fecha preferida: ${d.get('fecha')}` : '',
+      ].filter(Boolean);
+      const g = (window as any).gtag;
+      if (typeof g === 'function') g('event', 'generate_lead', { method: 'cita_whatsapp', sucursal: d.get('sucursal') });
+      window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+  });
+</script>

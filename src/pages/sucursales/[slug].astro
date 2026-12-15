@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../../components/schema/BreadcrumbSchema.astro';
+import LocalBusinessSchema from '../../components/schema/LocalBusinessSchema.astro';
+import Faq from '../../components/Faq.astro';
+import CitaBand from '../../components/CitaBand.astro';
+import Related from '../../components/Related.astro';
+import { SITE, whatsappUrl, type Branch } from '../../config/site.config';
+
+export function getStaticPaths() {
+  return SITE.branches.map((branch) => ({ params: { slug: branch.slug }, props: { branch } }));
+}
+interface Props { branch: Branch; }
+const { branch } = Astro.props;
+const query = encodeURIComponent(`Casa Cuesta ${branch.street}, ${branch.locality}, ${branch.zip} Ciudad de México`);
+const tel = branch.phone.replace(/\s/g, '');
+const others = SITE.branches.filter((b) => b.slug !== branch.slug);
+const heroes: Record<string, string> = {
+  'centro-historico': '/images/telas/marca1.webp',
+  'rio-sena': '/images/sastreriamedida/sas6.webp',
+  lilas: '/images/telas/marca3.webp',
+  'prado-sur': '/images/telas/marca4.webp',
+};
+
+const faqs = [
+  {
+    question: `¿Dónde está Casa Cuesta ${branch.name}?`,
+    answer: `En ${branch.street}, ${branch.locality}, C.P. ${branch.zip}, Ciudad de México.`,
+  },
+  {
+    question: `¿Cuál es el horario de Casa Cuesta ${branch.name}?`,
+    answer: `${branch.hoursText}.`,
+  },
+  {
+    question: `¿Qué servicios ofrece Casa Cuesta ${branch.name}?`,
+    answer: 'Asesoría en telas y casimires, sastrería a la medida, camisería, prendas para bodas y producto terminado. Para la toma de medidas te recomendamos agendar una cita.',
+  },
+  {
+    question: `¿Cómo agendo una cita en ${branch.name}?`,
+    answer: `Desde el formulario de esta página, por WhatsApp o llamando al ${branch.phone}.`,
+  },
+];
+---
+<BaseLayout
+  variant="page"
+  title={`Sastrería en ${branch.name}, CDMX`}
+  description={`Casa Cuesta ${branch.name}: sastrería a la medida, camisería y telas finas en ${branch.street}, ${branch.locality}. Horario, teléfono y cómo llegar. Agenda tu cita.`}
+>
+  <BreadcrumbSchema items={[{ name: 'Sucursales', url: '/sucursales' }, { name: branch.name, url: `/sucursales/${branch.slug}` }]} />
+  <LocalBusinessSchema branch={branch} />
+
+  <section class="page-hero" style={`background-image:url('${heroes[branch.slug]}')`}>
+    <div class="page-hero-copy">
+      <div class="eyebrow">Casa Cuesta · Sucursal · Ciudad de México</div>
+      <h1>Casa Cuesta {branch.name}</h1>
+      <p>Sastrería a la medida, camisería y telas finas en {branch.locality}, Ciudad de México.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="intro-grid">
+      <div class="branch-map">
+        <iframe src={`https://www.google.com/maps?q=${query}&output=embed`} title={`Mapa de Casa Cuesta ${branch.name}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div>
+        <div class="section-eyebrow">Sucursal {branch.name}</div>
+        <h2>Visítanos en {branch.name}.</h2>
+        <p>{branch.intro}</p>
+        <div class="branch-facts">
+          <div><span>Dirección</span><strong>{branch.street}, {branch.locality}, {branch.zip} CDMX</strong></div>
+          <div><span>Horario</span><strong>{branch.hoursText}</strong></div>
+          <div><span>Teléfono</span><a href={`tel:${tel}`}>{branch.phone}</a></div>
+        </div>
+        <div class="cc-cta-links" style="margin-top:0">
+          <a class="btn btn-dark" href="#cita">Agendar cita</a>
+          <a class="btn" style="border:1px solid #111;color:#111" href={`https://www.google.com/maps/search/?api=1&query=${query}`} target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn" style="border:1px solid #111;color:#111" href={whatsappUrl(`Hola, quiero información de la sucursal ${branch.name}.`)} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title={`Preguntas sobre ${branch.name}.`} />
+  <CitaBand branch={branch.name} title={`Agenda tu cita en ${branch.name}.`} />
+
+  <section class="cc-related" aria-labelledby="otras-title">
+    <div class="cc-related-inner">
+      <div class="section-eyebrow cc-eyebrow-s">Ciudad de México</div>
+      <h2 id="otras-title">Otras sucursales.</h2>
+      <div class="cc-related-grid">
+        {others.map((o) => <a href={`/sucursales/${o.slug}`}>{o.name}<span>{o.street}, {o.locality}</span></a>)}
+        <a href="/sucursales">Todas las sucursales<span>Mapas, horarios y teléfonos.</span></a>
+      </div>
+    </div>
+  </section>
+  <Related />
+</BaseLayout>

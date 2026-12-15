@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BreadcrumbSchema from '../components/schema/BreadcrumbSchema.astro';
+import Faq from '../components/Faq.astro';
+import CitaBand from '../components/CitaBand.astro';
+import Related from '../components/Related.astro';
+import { SITE } from '../config/site.config';
+
+const brands = [
+  { n: 1, name: 'Alumo', note: 'Algodones suizos para camisería' },
+  { n: 2, name: 'Barrington', note: 'Tejidos importados' },
+  { n: 3, name: 'Lanificio F.lli Cerruti', note: 'Lanería italiana desde 1881' },
+  { n: 4, name: 'Dormeuil', note: 'Casa textil desde 1842' },
+  { n: 5, name: 'Huddersfield Fine Worsteds', note: 'Lanas peinadas inglesas' },
+  { n: 6, name: 'Mileta', note: 'Tejidos de algodón' },
+  { n: 7, name: 'Söktaş', note: 'Algodones para camisería' },
+  { n: 8, name: 'Solbiati', note: 'Linos italianos' },
+  { n: 9, name: 'Taylor and Stewart', note: 'Casimires de Londres' },
+  { n: 10, name: 'Loro Piana', note: 'Lanas y fibras nobles' },
+  { n: 11, name: 'Scabal', note: 'Casimires de lujo' },
+  { n: 12, name: 'Vitale Barberis Canonico', note: 'Lanería italiana desde 1663' },
+];
+
+const faqs = [
+  {
+    question: '¿Dónde comprar casimir Loro Piana, Dormeuil o Scabal en Ciudad de México?',
+    answer: `En Casa Cuesta. Manejamos casimires de Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti y otras casas europeas en nuestras cuatro sucursales de CDMX: ${SITE.branches.map((b) => b.name).join(', ')}.`,
+  },
+  {
+    question: '¿Puedo comprar la tela sin mandar a hacer el traje con ustedes?',
+    answer: 'Pregúntanos en sucursal o por WhatsApp: te orientamos según el tejido que buscas y su disponibilidad.',
+  },
+  {
+    question: '¿Cómo sé qué telas están disponibles?',
+    answer: 'Consulta el muestrario digital antes de tu visita: muestra la disponibilidad de tejidos para sastrería y camisería.',
+  },
+];
+---
+<BaseLayout
+  variant="page"
+  title="Casimires europeos en CDMX: Loro Piana, Dormeuil, Scabal"
+  description="Casimires y telas de Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti y más casas europeas en Ciudad de México. Casa Cuesta desde 1923."
+>
+  <BreadcrumbSchema items={[{ name: 'Marcas', url: '/marcas' }]} />
+  <section class="page-hero" style="background-image:url('/images/bg2.webp')">
+    <div class="page-hero-copy">
+      <div class="eyebrow">Casa Cuesta · Telas · Desde {SITE.foundingDate}</div>
+      <h1>Casimires y telas de las grandes casas europeas</h1>
+      <p>Una selección de casas textiles y firmas internacionales elegidas por su calidad, tradición y excelencia.</p>
+    </div>
+  </section>
+
+  <section class="brand-section">
+    <div class="brand-section-head">
+      <div class="section-eyebrow">Selección internacional</div>
+      <h2>Las grandes casas textiles.</h2>
+      <p>Desde {SITE.foundingDate}, el tejido ha sido parte esencial de Casa Cuesta. Trabajamos con reconocidas casas europeas y seleccionamos cada colección por su calidad, construcción, color y versatilidad.</p>
+    </div>
+    <div class="brand-grid">
+      {brands.map((b) => (
+        <figure>
+          <img src={`/images/marcas/marca${b.n}.webp`} alt={`Logotipo de ${b.name}`} loading="lazy" width="378" height="199" />
+          <figcaption>{b.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CitaBand service="Telas y casimires" title="Ven a conocer nuestras telas." />
+  <Related exclude="/marcas" />
+</BaseLayout>

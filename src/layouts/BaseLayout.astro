@@ -3,6 +3,8 @@
 import SEO from '../components/SEO.astro';
 import OrganizationSchema from '../components/schema/OrganizationSchema.astro';
 import WebSiteSchema from '../components/schema/WebSiteSchema.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site.config';
 import '../styles/global.css';
 
@@ -15,8 +17,12 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   author?: string;
+  /** 'home' = portada; 'page' = páginas con hero; 'plain' = blog/404/legales (header sólido) */
+  variant?: 'home' | 'page' | 'plain' | 'legal';
 }
-const props = Astro.props;
+const { variant = 'plain', ...props } = Astro.props;
+const bodyClass = { home: 'home-modern', page: 'cc-page', plain: 'cc-page plain-page', legal: 'cc-page legal-page plain-page' }[variant];
+const ga = SITE.analytics.googleAnalyticsId;
 ---
 <!doctype html>
 <html lang={SITE.lang}>
@@ -27,30 +33,47 @@ const props = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" />
+    <link rel="stylesheet" href={variant === 'home' ? '/css/home-modern.css' : '/css/site-modern.css'} />
+    <link rel="stylesheet" href="/css/social-icons.css" />
     <SEO {...props} />
     <OrganizationSchema />
     <WebSiteSchema />
+    <slot name="head" />
     {SITE.analytics.plausibleDomain && (
       <script defer data-domain={SITE.analytics.plausibleDomain} src="https://plausible.io/js/script.js"></script>
     )}
+    {ga && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
+        <script is:inline define:vars={{ ga }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', ga);
+        </script>
+      </>
+    )}
   </head>
-  <body>
-    <header class="site-header">
-      <nav aria-label="Principal">
-        <a href="/" class="brand">{SITE.name}</a>
-        <ul>
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/#contacto">Contacto</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <main>
+  <body class={bodyClass}>
+    <Header home={variant === 'home'} solid={variant === 'plain' || variant === 'legal'} />
+    <main class={variant === 'plain' ? 'plain-main' : undefined}>
       <slot />
     </main>
-
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} {SITE.business.legalName || SITE.name}. Todos los derechos reservados.</p>
-    </footer>
+    <slot name="after-main" />
+    <Footer />
+    <script>
+      // Medición de conversiones: clics a WhatsApp y teléfono (GA4 si está configurado)
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest('a');
+        if (!a) return;
+        const g = (window as any).gtag;
+        if (typeof g !== 'function') return;
+        if (a.href.includes('wa.me') || a.href.includes('whatsapp')) g('event', 'click_whatsapp', { link_url: a.href });
+        else if (a.href.startsWith('tel:')) g('event', 'click_phone', { link_url: a.href });
+      });
+    </script>
   </body>
 </html>

@@ -1,22 +1,15 @@
 /* Reset y base mínima. Sustituye o extiende con tu sistema de diseño por proyecto. */
 *, *::before, *::after { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  color: #1a1a1a;
-}
+body { margin: 0; }
 img { max-width: 100%; height: auto; }
 
-.site-header nav {
-  display: flex; align-items: center; justify-content: space-between;
-  max-width: 72rem; margin: 0 auto; padding: 1rem 1.5rem;
-}
-.site-header ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-.site-header a { text-decoration: none; color: inherit; }
-.brand { font-weight: 700; }
-
-main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; min-height: 60vh; }
+/* Páginas sin hero (blog, 404): header sólido y contenido centrado */
+.plain-page .cc-header { position: relative; background: #111; }
+.plain-main { max-width: 72rem; margin: 0 auto; padding: 4rem 1.5rem; min-height: 60vh; line-height: 1.7; }
+.plain-main h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(42px, 6vw, 72px); line-height: 1; margin: 0 0 1.5rem; }
+.plain-main a { text-decoration: underline; }
+/* CTA del menú en páginas interiores */
+.cc-page .cc-nav .cc-nav-cta { border: 1px solid rgba(255,255,255,.55); padding: 11px 13px; }
 
 .post { max-width: 44rem; margin: 0 auto; }
 .post .meta { color: #666; font-size: 0.9rem; }
@@ -24,10 +17,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; min-height: 60vh; }
 .tags a { font-size: 0.85rem; color: #444; }
 .prose :is(h2, h3) { margin-top: 2rem; }
 
-.site-footer { border-top: 1px solid #eee; margin-top: 3rem; }
-.site-footer p { max-width: 72rem; margin: 0 auto; padding: 1.5rem; color: #666; font-size: 0.9rem; }
 
-:focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #b08d57; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -38,3 +29,60 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; min-height: 60vh; }
 .tldr .tldr-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.35rem; opacity: 0.75; }
 .sources { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #eee; }
 .sources ol { font-size: 0.9rem; }
+
+/* ===== Casa Cuesta: componentes agregados en la migración ===== */
+.cc-faq { background: #f5f1e8; padding: 100px 4vw; }
+.cc-faq-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 6vw; }
+.cc-faq h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(40px, 5vw, 60px); line-height: 1; font-weight: 500; margin: 0; }
+.cc-faq .section-eyebrow, .cc-eyebrow-s { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #7a756d; margin-bottom: 16px; }
+.cc-faq details { border-top: 1px solid #d4ccc2; padding: 22px 0; }
+.cc-faq details:last-child { border-bottom: 1px solid #d4ccc2; }
+.cc-faq summary { cursor: pointer; font-size: 18px; font-weight: 400; color: #111; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+.cc-faq summary::-webkit-details-marker { display: none; }
+.cc-faq summary::after { content: '+'; font-size: 22px; line-height: 1; color: #7a756d; }
+.cc-faq details[open] summary::after { content: '−'; }
+.cc-faq details p { font-size: 15px; line-height: 1.85; color: #514e49; margin: 14px 0 0; max-width: 680px; }
+
+.cc-cta-band { background: #111; color: #fff; padding: 90px 4vw; }
+.cc-cta-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 6vw; align-items: start; }
+.cc-cta-band h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(40px, 5vw, 62px); line-height: 1; font-weight: 500; margin: 0 0 22px; }
+.cc-cta-band p { font-size: 16px; line-height: 1.8; color: rgba(255,255,255,.78); margin: 0 0 18px; }
+.cc-cta-band .section-eyebrow { color: rgba(255,255,255,.55); }
+.cc-cta-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.cc-cta-links a { color: #fff; border: 1px solid rgba(255,255,255,.5); padding: 13px 18px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.cc-cta-links a:hover { background: #fff; color: #111; }
+
+.cita-form { display: grid; gap: 12px; }
+.cita-form input, .cita-form select { width: 100%; min-height: 50px; padding: 0 16px; border: 1px solid rgba(0,0,0,.2); background: #fff; font: inherit; font-size: 15px; color: #111; }
+.cita-form label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #7a756d; margin-top: 6px; }
+.cita-form button { margin-top: 8px; cursor: pointer; }
+.cita-note { font-size: 13px; line-height: 1.6; color: #7a756d; margin: 4px 0 0; }
+.cita-form-dark input, .cita-form-dark select { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.3); color: #fff; }
+.cita-form-dark select option { color: #111; }
+.cita-form-dark label, .cita-form-dark .cita-note { color: rgba(255,255,255,.6); }
+.cita-form-dark button { background: #fff; color: #111; border-color: #fff; }
+
+.cc-related { padding: 80px 4vw; background: #fff; }
+.cc-related-inner { max-width: 1160px; margin: 0 auto; }
+.cc-related h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 500; margin: 0 0 30px; }
+.cc-related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cc-related-grid a { display: block; border-top: 1px solid #111; padding-top: 16px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #111; }
+.cc-related-grid span { display: block; font-size: 14px; letter-spacing: 0; text-transform: none; color: #6d6962; margin-top: 8px; line-height: 1.6; }
+
+.branch-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 30px 0; }
+.branch-facts div { border-top: 1px solid #b9b1a7; padding-top: 14px; }
+.branch-facts span { display: block; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #8b847b; margin-bottom: 8px; }
+.branch-facts strong, .branch-facts a { font-weight: 400; font-size: 15px; line-height: 1.6; color: #111; }
+.branch-map iframe { width: 100%; height: 520px; border: 0; display: block; filter: grayscale(.2); }
+
+.brand-grid figure { margin: 0; }
+.brand-grid figcaption { font-size: 12px; letter-spacing: .08em; text-align: center; color: #6d6962; margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .cc-faq-inner, .cc-cta-inner { grid-template-columns: 1fr; }
+  .cc-related-grid { grid-template-columns: 1fr 1fr; }
+  .branch-facts { grid-template-columns: 1fr; }
+}
+.cita-form-dark button.cc-btn, .cita-form-dark button.btn { background: #fff !important; color: #111 !important; border-color: #fff !important; }
+.cita-form-dark button.cc-btn:hover { background: transparent !important; color: #fff !important; }
+.home-modern .cc-whatsapp { background: #0b0d2e; }

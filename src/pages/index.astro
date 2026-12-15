@@ -1,34 +1,124 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FAQSchema from '../components/schema/FAQSchema.astro';
-import { SITE } from '../config/site.config';
+import Faq from '../components/Faq.astro';
+import CitaForm from '../components/CitaForm.astro';
+import { SITE, whatsappUrl } from '../config/site.config';
 
-// Edita/borra estas FAQs. Son ejemplo de cómo alimentar SEO + GEO desde la home.
 const faqs = [
-  { question: `¿Qué hace ${SITE.name}?`, answer: SITE.description },
-  { question: '¿Cómo puedo contactarlos?', answer: `Escríbenos a ${SITE.business.email}.` },
+  {
+    question: '¿Qué es Casa Cuesta?',
+    answer: `Casa Cuesta es una sastrería y casa de telas en Ciudad de México, fundada en ${SITE.foundingDate} por ${SITE.founder}. Ofrecemos sastrería a la medida, camisería, trajes de boda (renta y confección de frac y chaqué), zapatos Crownhill y una selección de casimires de casas textiles europeas.`,
+  },
+  {
+    question: '¿Dónde están las sucursales de Casa Cuesta?',
+    answer: `Tenemos cuatro sucursales en Ciudad de México: ${SITE.branches.map((b) => `${b.name} (${b.street})`).join('; ')}.`,
+  },
+  {
+    question: '¿Qué marcas de telas manejan?',
+    answer: 'Trabajamos con casas textiles como Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti, Huddersfield Fine Worsteds, Taylor and Stewart, Solbiati, Söktaş, Alumo, Barrington y Mileta, además de destacadas telas nacionales.',
+  },
+  {
+    question: '¿Necesito cita para un traje a la medida?',
+    answer: 'Puedes visitarnos en horario de sucursal, pero te recomendamos agendar una cita para que un asesor te acompañe en la elección del tejido, la toma de medidas y el diseño de tu prenda. Puedes agendar por WhatsApp o desde el formulario de esta página.',
+  },
+  {
+    question: '¿Puedo consultar las telas antes de ir a la sucursal?',
+    answer: 'Sí. En nuestro muestrario digital puedes consultar la disponibilidad de tejidos para sastrería y camisería antes de tu visita.',
+  },
 ];
 ---
-<BaseLayout>
-  <FAQSchema faqs={faqs} />
-
-  <section class="hero">
-    <h1>{SITE.name}</h1>
-    <p>{SITE.description}</p>
+<BaseLayout variant="home">
+  <section class="cc-hero">
+    <div class="cc-hero-content">
+      <div class="cc-kicker">Casa Cuesta · Ciudad de México · Desde {SITE.foundingDate}</div>
+      <h1>Sastrería a la medida <br />y telas finas.</h1>
+      <p>Desde {SITE.foundingDate} seleccionamos tejidos excepcionales y creamos trajes, camisas y prendas de etiqueta a la medida en nuestras cuatro sucursales de la Ciudad de México.</p>
+      <div class="cc-actions">
+        <a class="cc-btn cc-btn-solid" href="#agendarcita">Agenda tu cita</a>
+        <a class="cc-btn cc-btn-light" href="/sastreria-a-medida">Descubrir sastrería</a>
+      </div>
+    </div>
   </section>
 
-  <section id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Preguntas frecuentes</h2>
-    {faqs.map((f) => (
-      <details>
-        <summary>{f.question}</summary>
-        <p>{f.answer}</p>
-      </details>
-    ))}
+  <section class="cc-intro" id="conocenos">
+    <div class="cc-intro-grid">
+      <img src="/images/img5.webp" alt="Tejidos y detalles de sastrería en Casa Cuesta" width="1600" height="1088" loading="lazy" />
+      <div>
+        <div class="cc-eyebrow">Una casa con historia</div>
+        <h2>El buen vestir como legado.</h2>
+        <p>Fundada por {SITE.founder} en {SITE.foundingDate}, Casa Cuesta nació alrededor de una selección extraordinaria de telas para caballero. Más de un siglo después, continuamos ese oficio con casimires y popelinas de importación, destacadas telas nacionales y un servicio de sastrería verdaderamente personal.</p>
+        <p>La atención cercana, el conocimiento del producto y el cuidado por cada detalle siguen siendo el centro de nuestra forma de trabajar.</p>
+        <a class="cc-btn cc-btn-outline" href="/sastreria-a-medida">Conocer nuestro oficio</a>
+        <div class="cc-signature">Casa Cuesta · {SITE.foundingDate}</div>
+      </div>
+    </div>
   </section>
 
-  <section id="contacto" aria-labelledby="contacto-title">
-    <h2 id="contacto-title">Contacto</h2>
-    <p><a href={`mailto:${SITE.business.email}`}>{SITE.business.email}</a></p>
+  <section class="cc-fabrics">
+    <div class="cc-fabrics-inner">
+      <div class="cc-fabrics-copy">
+        <div class="cc-kicker">Selección internacional</div>
+        <h2>Las grandes casas textiles, en México.</h2>
+        <p>Casimires y tejidos de Loro Piana, Dormeuil, Scabal, Vitale Barberis Canonico, Cerruti y otras casas europeas, elegidos por su calidad, carácter y desempeño.</p>
+        <a class="cc-btn cc-btn-light" href="/marcas">Conoce nuestras marcas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-services">
+    <div class="cc-section-head">
+      <div>
+        <div class="cc-eyebrow">Casa Cuesta</div>
+        <h2>Hecho para cada ocasión.</h2>
+      </div>
+      <p>Trajes, camisas, bodas y calzado: cada servicio parte de la misma búsqueda por proporción, calidad y estilo personal.</p>
+    </div>
+    <div class="cc-card-grid">
+      <a class="cc-card" href="/sastreria-a-medida">
+        <img src="/images/sastreriamedida/sas1.webp" alt="Traje a la medida en Casa Cuesta" loading="lazy" />
+        <div class="cc-card-copy"><span>01</span><h3>Sastrería a medida</h3></div>
+      </a>
+      <a class="cc-card" href="/camiseria">
+        <img src="/images/camiseria/cam4.webp" alt="Camisa a la medida Casa Cuesta" loading="lazy" />
+        <div class="cc-card-copy"><span>02</span><h3>Camisería</h3></div>
+      </a>
+      <a class="cc-card" href="/bodas">
+        <img src="/images/bodas/boda5.webp" alt="Traje de novio y etiqueta para bodas" loading="lazy" />
+        <div class="cc-card-copy"><span>03</span><h3>Bodas</h3></div>
+      </a>
+      <a class="cc-card" href="/zapatos">
+        <img src="/images/zapatos/zapato1.webp" alt="Zapatos Crownhill hechos en España" loading="lazy" />
+        <div class="cc-card-copy"><span>04</span><h3>Zapatos</h3></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="cc-text-section">
+    <div class="cc-text-inner">
+      <div class="cc-eyebrow">Cuatro sucursales en CDMX</div>
+      <h2>Una experiencia personal, de principio a fin.</h2>
+      <p>En Centro Histórico, Río Sena, Lilas y Prado Sur te acompañamos desde la elección del tejido hasta los últimos ajustes. Cada pieza puede personalizarse en corte, construcción y acabados para crear una prenda propia, pensada para durar.</p>
+      <a class="cc-btn cc-btn-light" href="/sucursales">Conocer sucursales</a>
+    </div>
+  </section>
+
+  <section class="cc-fabric-feature"><div class="cc-fabric-feature-inner"><div><div class="cc-eyebrow">Muestrario digital</div><h2>Encuentra el tejido para tu próxima prenda.</h2><p>Consulta nuestra selección disponible en línea antes de tu visita y descubre opciones de color, composición y estilo para sastrería y camisería.</p></div><a class="cc-btn cc-btn-ivory" href={SITE.muestrarioUrl} target="_blank" rel="noopener">Consultar disponibilidad</a></div></section>
+
+  <section class="cc-contact" id="agendarcita">
+    <div class="cc-contact-copy">
+      <div class="cc-eyebrow">Atención personalizada</div>
+      <h2>Agenda una cita.</h2>
+      <p>Cuéntanos qué buscas y elige la sucursal que prefieras. Se abrirá WhatsApp con tu solicitud y nuestro equipo te confirma la cita.</p>
+      <CitaForm />
+    </div>
+    <div class="cc-contact-image" role="img" aria-label="Casa Cuesta"></div>
+  </section>
+
+  <Faq faqs={faqs} />
+
+  <section class="cc-whatsapp">
+    <h2>¿Prefieres escribirnos?</h2>
+    <p>También podemos atenderte directamente por WhatsApp.</p>
+    <a class="cc-btn cc-btn-light" href={whatsappUrl('Hola, me gustaría recibir información de Casa Cuesta.')} target="_blank" rel="noopener">Enviar WhatsApp</a>
   </section>
 </BaseLayout>
