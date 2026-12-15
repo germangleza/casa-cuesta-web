@@ -1,0 +1,84 @@
+{
+  "enabled": false,
+  "cliente": "TODO: nombre del cliente",
+  "sitio": "TODO: https://www.dominio-del-cliente.com (igual que SITE.url)",
+  "urlCanonica": true,
+  "zonaHoraria": "America/Mexico_City",
+  "cadencia": {
+    "diasPublicacion": [
+      1,
+      3,
+      5
+    ],
+    "minDiasEntrePosts": 2,
+    "nota": "Recomendado: 2–3 posts por semana. 1 = lunes … 7 = domingo."
+  },
+  "publicacion": {
+    "modo": "pr-merge",
+    "revisor": null,
+    "nota": "pr-merge: el agente publica solo si el validador pasa. pr-revision: el agente deja PR y una persona aprueba (obligatorio si el sitio dice que un profesional revisó el contenido)."
+  },
+  "deploy": {
+    "plataforma": "TODO: Vercel / Netlify / Cloudflare Pages (automático al hacer push a main)",
+    "workflow": null
+  },
+  "contenido": {
+    "dir": "src/content/blog",
+    "campoFecha": "pubDate",
+    "url": "/blog/{slug}"
+  },
+  "build": {
+    "comando": "npm run build",
+    "dist": "dist"
+  },
+  "publicDir": "public",
+  "rutasConocidas": [],
+  "reglas": {
+    "aplicarDesde": null,
+    "camposObligatorios": [
+      "title",
+      "description",
+      "pubDate",
+      "keyword",
+      "tldr"
+    ],
+    "titulo": {
+      "min": 30,
+      "max": 70
+    },
+    "descripcion": {
+      "min": 120,
+      "max": 160
+    },
+    "tldr": {
+      "min": 35,
+      "max": 75
+    },
+    "palabras": {
+      "min": 900,
+      "max": 2200
+    },
+    "minH2": 4,
+    "minH2Pregunta": 3,
+    "faq": {
+      "requerida": true,
+      "minPreguntas": 3,
+      "maxPreguntas": 5
+    },
+    "tabla": false,
+    "minFuentesExternas": 2,
+    "minEnlacesInternos": 2,
+    "minEnlacesPosts": 2,
+    "enlaceEnIntro": true,
+    "keywordUnica": true,
+    "imagen": {
+      "requerida": false,
+      "ruta": "public/blog/{slug}.jpg",
+      "maxKB": 300
+    },
+    "frasesProhibidas": [
+      "resultados garantizados",
+      "garantizamos"
+    ]
+  }
+}
