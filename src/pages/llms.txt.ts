@@ -32,7 +32,11 @@ export const GET: APIRoute = async () => {
 ## Precios (MXN)
 ${PRECIOS.medida.map((p) => `- ${p.name}: ${mxn(p.min)} a ${mxn(p.max)}`).join('\n')}
 ${PRECIOS.rentaChaque.map((p) => `- ${p.name} (${p.detail}): ${mxn(p.price)}`).join('\n')}
-- Trajes y smokings se confeccionan únicamente a la medida. La renta es exclusiva para chaqué.
+- Trajes y smokings se confeccionan únicamente a la medida. La renta es exclusiva para chaqué (Casa Cuesta maneja chaqué y frac como la misma prenda).
+
+## Tiempos
+- Traje o smoking a la medida: aproximadamente 4 semanas. Toma de medidas, prueba a las 2 o 3 semanas y entrega final una semana después.
+- Para eventos se recomienda acudir al menos 2 meses antes.
 
 ## Sucursales (Ciudad de México)
 ${SITE.branches.map((b) => `- [Casa Cuesta ${b.name}](${SITE.url}/sucursales/${b.slug}): ${b.tagline}. ${b.street}, ${b.locality}, ${b.zip}. Tel. ${b.phone}. ${b.hoursText}.`).join('\n')}

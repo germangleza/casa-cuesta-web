@@ -22,7 +22,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'OfferCatalog', name
     )}
     {renta.length > 0 && (
       <div class="cc-price-group">
-        <h3>Renta de chaqué</h3>
+        <h3>Renta de chaqué o frac</h3>
         <ul>{renta.map((p) => <li><span>{p.name}<small>{p.detail}</small></span><strong>{mxn(p.price)}</strong></li>)}</ul>
       </div>
     )}

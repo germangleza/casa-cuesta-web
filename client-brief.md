@@ -40,7 +40,7 @@
 - **Propuesta de valor (una frase):** Más de un siglo seleccionando telas y construyendo prendas a la medida con atención personal.
 - **Diferenciadores reales:** Fundada en 1923 (año oficial confirmado por el cliente) por Antonio Cuesta Guerra; casimires de grandes casas europeas; 4 sucursales en zonas clave de CDMX; renta y confección de etiqueta; muestrario digital de tejidos.
 - **Pruebas / credenciales:** 1923; 366 reseñas en Google Maps (4.7 en Centro Histórico); notas en Quién (2022) y American Express Business Masters (2021).
-- **Qué NO somos:** No prometer tiempos de entrega en el sitio hasta que el cliente los confirme. Precios confirmados (ver abajo).
+- **Qué NO somos:** Precios y tiempos confirmados (ver abajo).
 - **Precios confirmados (dic 2026):** traje a la medida 2 piezas $16,000–$26,500; smoking/tuxedo/3 piezas a la medida $19,500–$28,500; renta básica de chaqué (saco, pantalón y chaleco azul marino) $6,000; renta a la medida (saco marino oscuro) $10,000; renta solo saco $3,500. Trajes y smokings solo a la medida; la renta es exclusiva para chaqué. No hay frac.
 - **Llamado a la acción principal:** Agendar cita (WhatsApp de Life Agent).
 
@@ -53,7 +53,7 @@
 | sastrería a la medida cdmx | local / transaccional | Alta | /sastreria-a-medida |
 | trajes a la medida ciudad de méxico | transaccional | Alta | /sastreria-a-medida |
 | camisas a la medida cdmx | transaccional | Alta | /camiseria |
-| renta de chaqué cdmx / precio renta chaqué | transaccional | Alta | /bodas |
+| renta de chaqué cdmx / renta de frac / precio renta chaqué | transaccional | Alta | /bodas |
 | traje de novio a la medida | transaccional | Media | /bodas |
 | casimir loro piana / dormeuil / scabal méxico | transaccional | Media | /marcas |
 | sastrería centro histórico / lomas / reforma | local | Alta | /sucursales/[slug] |

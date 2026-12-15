@@ -15,7 +15,11 @@ const faqs = [
     answer: `Sí. Rentamos chaqué en nuestras sucursales ${branchesFor('Renta de chaqué')}, ajustado a las proporciones de cada cliente. La renta es exclusiva para chaqué; si prefieres una pieza propia, confeccionamos trajes y smokings a la medida.`,
   },
   {
-    question: '¿Cuánto cuesta rentar un chaqué?',
+    question: '¿Rentan frac?',
+    answer: `Sí. En Casa Cuesta manejamos chaqué y frac como la misma prenda de etiqueta, y la rentamos en ${branchesFor('Renta de chaqué')}.`,
+  },
+  {
+    question: '¿Cuánto cuesta rentar un chaqué o frac?',
     answer: `La renta básica (saco, pantalón y chaleco en azul marino) cuesta ${mxn(rb.price)}. La renta a la medida, con saco en marino oscuro, cuesta ${mxn(rm.price)}. Si solo necesitas el saco, la renta es de ${mxn(rs.price)}.`,
   },
   {
@@ -32,7 +36,7 @@ const faqs = [
   },
   {
     question: '¿Con cuánto tiempo de anticipación debo venir?',
-    answer: 'Te recomendamos agendar con anticipación para que haya tiempo de elegir tejido y hacer las pruebas con calma. En la primera cita te confirmamos los tiempos según la fecha de tu boda.',
+    answer: 'Al menos 2 meses antes de la boda. Un traje o smoking a la medida tarda aproximadamente 4 semanas: toma de medidas, prueba a las 2 o 3 semanas y entrega final una semana después. Con 2 meses queda margen para ajustes sin prisas.',
   },
   {
     question: '¿En qué sucursal atienden bodas?',
@@ -43,7 +47,7 @@ const faqs = [
 <BaseLayout
   variant="page"
   title="Trajes para boda en CDMX: renta de chaqué y traje a la medida"
-  description="Renta de chaqué desde $3,500 y trajes o smokings de novio a la medida en CDMX. Sastrería de ceremonia para el novio y el cortejo desde 1923."
+  description="Renta de chaqué o frac desde $3,500 y trajes o smokings de novio a la medida en CDMX, listos en unas 4 semanas. Sastrería de ceremonia desde 1923."
 >
   <BreadcrumbSchema items={[{ name: 'Bodas', url: '/bodas' }]} />
   <section class="page-hero" style="background-image:url('/images/bodas/boda1.webp')">
@@ -78,12 +82,12 @@ const faqs = [
     <div class="split-copy dark">
       <div class="section-eyebrow">Etiqueta</div>
       <h2>Renta y confección a medida.</h2>
-      <p>Rentamos chaqué en nuestras sucursales Río Sena y Lilas: completo, a la medida o solo el saco. Para quien busca una pieza propia, los trajes y smokings se confeccionan únicamente a la medida.</p>
+      <p>Rentamos chaqué (también conocido como frac) en nuestras sucursales Río Sena y Lilas: completo, a la medida o solo el saco. Para quien busca una pieza propia, los trajes y smokings se confeccionan únicamente a la medida.</p>
       <p>Cada prenda de etiqueta se ajusta cuidadosamente a las proporciones del cliente para lograr comodidad, frescura y elegancia.</p>
     </div>
   </section>
 
-  <PriceList show="ambos" title="Renta de chaqué y trajes a la medida" note="La renta es exclusiva para chaqué, en Río Sena y Lilas. Trajes y smokings se confeccionan únicamente a la medida; el precio final depende del tejido y los acabados." />
+  <PriceList show="ambos" title="Renta de chaqué y trajes a la medida" note="La renta es exclusiva para chaqué o frac, en Río Sena y Lilas. Trajes y smokings se confeccionan únicamente a la medida, en unas 4 semanas; te recomendamos venir al menos 2 meses antes de tu evento." />
   <Faq faqs={faqs} />
   <CitaBand service="Renta de chaqué" title="Agenda tu cita para boda." text="Elige renta de chaqué, traje o smoking a la medida y la sucursal que prefieras. Te confirmamos fecha y hora por WhatsApp." />
   <Related exclude="/bodas" />
