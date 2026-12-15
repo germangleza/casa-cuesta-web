@@ -133,3 +133,5 @@ img { max-width: 100%; height: auto; }
 }
 .js :is(.cc-btn, .btn, .cc-cta-links).reveal.is-in:hover { transform: translateY(-2px); }
 .js .gallery img.reveal.is-in:hover { transform: scale(1.03); }
+.home-modern .cc-hero .cc-btn-light { border:1px solid rgba(255,255,255,.85) !important; color:#fff !important; background:transparent !important; }
+.home-modern .cc-hero .cc-btn-light:hover { background:#fff !important; color:#111 !important; }
